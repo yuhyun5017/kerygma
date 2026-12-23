@@ -4,9 +4,9 @@
    ===================================================================== */
 
 window.CORE_ORDER_BY_TESTAMENT = {
-  // 구약: 개역한글 -> 히브리어 -> 헬라어 -> 아랍어 -> 영어
+  // 구약: 개역개정 -> 히브리어 -> 헬라어 -> 아랍어 -> 영어
   OT: ['ko', 'he', 'el', 'ar', 'en'],
-  // 신약: 개역한글 -> 헬라어 -> 히브리어 -> 아랍어 -> 영어
+  // 신약: 개역개정 -> 헬라어 -> 히브리어 -> 아랍어 -> 영어
   NT: ['ko', 'el', 'he', 'ar', 'en']
 };
 
@@ -15,10 +15,10 @@ window.LANGUAGES = [
   {
     code: 'ko',
     group: 'core',
-    name: '개역한글',
-    nativeName: '한국어 (개역한글)',
-    editionOT: '1961 개역한글판 (KRV)',
-    editionNT: '1961 개역한글판 (KRV)',
+    name: '개역개정',
+    nativeName: '한국어 (개역개정)',
+    editionOT: '개역개정 (사용자 제공 본문)',
+    editionNT: '개역개정 (사용자 제공 본문)',
     dir: 'ltr',
     ttsLang: 'ko-KR',
     apiLang: 'ko',

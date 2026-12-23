@@ -35,6 +35,7 @@
 
 
 
+
           <button class="btn btn-ghost" id="btnOpenPrint" type="button" title="선택 언어 및 묵상 인쇄·파일 저장">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9V2h12v7"/>
@@ -142,7 +143,7 @@
             <div>
               <h2 class="section-mini-title">
                 다국어 성경 본문 출력 설정
-                <span class="order-pill" id="orderRuleBadge">신약 순서: 개역한글 → 헬라어 → 히브리어 → 아랍어 → 영어</span>
+                <span class="order-pill" id="orderRuleBadge">신약 순서: 개역개정 → 헬라어 → 히브리어 → 아랍어 → 영어</span>
               </h2>
               <p class="section-mini-desc">
                 구약·신약에 따라 기본 5개 언어 순서가 자동 정렬되며, 한국 거주 외국인 언어를 자유롭게 선택해 함께 출력할 수 있습니다.
@@ -348,7 +349,7 @@
     <!-- Footer -->
     <footer class="site-footer no-print">
       <div class="footer-inner">
-        <p><strong>kerygma</strong> · 초원 성경앱의 따뜻하고 직관적인 UX를 참고하고, 성경적·조직신학적·역사신학적·실천신학적 묵상을 담았습니다.</p>
+        <p><strong>kerygma</strong> · 성경적·조직신학적·역사신학적·실천신학적 묵상을 담았습니다.</p>
         <p class="small muted">성경 본문 데이터: 내장 핵심 본문 + 공개 성경 API(bolls.life · bible.helloao.org · wldeh/bible-api) 연동 · 개인 노트와 기록은 브라우저(localStorage)에만 안전하게 저장됩니다.</p>
       </div>
     </footer>
@@ -507,7 +508,7 @@
               <span>🖼️</span><span>말씀 카드 저장<small>카톡 사진 전송용 PNG</small></span>
             </button>
           </div>
-          <p class="muted small" style="margin:0;">※ 「말씀 카드 저장」은 개역한글과 선택한 외국어가 담긴 초원 감성 PNG 이미지를 만들어 주며, PC·모바일에서 카톡·SNS 사진으로 바로 보낼 수 있습니다.</p>
+          <p class="muted small" style="margin:0;">※ 「말씀 카드 저장」은 개역개정과 선택한 외국어가 담긴 초원 감성 PNG 이미지를 만들어 주며, PC·모바일에서 카톡·SNS 사진으로 바로 보낼 수 있습니다.</p>
         </div>
 
         <!-- Tab 2: Print / File Save -->
@@ -584,10 +585,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/bible-books.js"></script>
+  <script src="js/bible-books.js?v=nkrv-local"></script>
   <script src="js/seed-data.js"></script>
   <script src="js/kakao-parser.js"></script>
-  <script src="js/bible-api.js"></script>
-  <script src="js/app.js?v=clean-header"></script>
+  <script src="js/bible-api.js?v=nkrv-local"></script>
+  <script src="js/app.js?v=nkrv-local"></script>
 </body>
 </html>

@@ -251,6 +251,14 @@
     if (!book) return { verses: {}, source: 'missing', edition: '' };
     const { forceRefresh = false, enableLiveApi = true } = options;
 
+    if (langCode === 'ko') {
+      try {
+        return await fetchWithTimeout(`/api/bible/local-korean/${bookId}/${chapter}`, 8000);
+      } catch {
+        return { verses: {}, source: 'missing', edition: '개역개정 (본문 연결 확인 필요)' };
+      }
+    }
+
     // 1. Seeded Korean full chapter check
     if (langCode === 'ko' && window.SEED_CHAPTERS_KO[bookId] && window.SEED_CHAPTERS_KO[bookId][chapter] && !forceRefresh) {
       return {
@@ -418,7 +426,7 @@
     const defaultEdition = book.testament === 'OT' ? lang.editionOT : lang.editionNT;
 
     // Prefer seed immediately unless forceRefresh is explicitly requested
-    if (seedText && !settings.forceRefresh) {
+    if (langCode !== 'ko' && seedText && !settings.forceRefresh) {
       return { text: seedText, source: 'seed', edition: defaultEdition };
     }
 
@@ -436,7 +444,7 @@
     }
 
     // Fallback to seed if forceRefresh failed
-    if (seedText) {
+    if (langCode !== 'ko' && seedText) {
       return { text: seedText, source: 'seed', edition: defaultEdition };
     }
 

@@ -454,7 +454,7 @@
               <span class="source-tag loading" id="stag-${code}">불러오는 중...</span>
             </div>
             <div class="card-tools no-print">
-              <button type="button" class="btn btn-ghost btn-xs" data-tts="${code}" title="음성으로 듣기">🔊</button>
+              <button type="button" class="btn btn-ghost btn-xs" data-tts="${code}" title="Google 번역기에서 원문 듣기 (새 창)">🔊 Google 듣기 ↗</button>
               <button type="button" class="btn btn-ghost btn-xs" data-copy-lang="${code}" title="이 언어 본문 복사">복사</button>
             </div>
           </div>
@@ -533,7 +533,8 @@
     }
 
     tag.className = 'source-tag';
-    if (res.source === 'seed') { tag.textContent = '내장 본문'; tag.classList.add('seed'); }
+    if (res.source === 'local') { tag.textContent = '개역개정 로컬 본문'; tag.classList.add('seed'); }
+    else if (res.source === 'seed') { tag.textContent = '내장 본문'; tag.classList.add('seed'); }
     else if (res.source === 'api') { tag.textContent = '실시간 API'; tag.classList.add('api'); }
     else if (res.source === 'mt') {
       tag.textContent = '자동번역(검수 필요)';
@@ -564,22 +565,16 @@
         const code = btn.dataset.tts;
         const item = state.currentVerseTexts[code];
         if (!item || !item.text) return;
-        speakText(item.text, window.LANG_MAP[code].ttsLang);
+        const language = code === 'zh' ? 'zh-CN' : code === 'tl' ? 'fil' : code;
+        const url = new URL('https://translate.google.com/');
+        url.searchParams.set('sl', language);
+        url.searchParams.set('tl', code === 'ko' ? 'en' : 'ko');
+        url.searchParams.set('text', item.text);
+        url.searchParams.set('op', 'translate');
+        window.open(url.href, '_blank', 'noopener,noreferrer');
+        toast('Google 번역기에서 원문 아래 스피커 버튼을 눌러 주세요.', 4500);
       };
     });
-  }
-
-  function speakText(text, langTag) {
-    if (!('speechSynthesis' in window)) {
-      toast('이 브라우저는 음성 낭독을 지원하지 않습니다.');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = langTag;
-    utter.rate = 0.92;
-    window.speechSynthesis.speak(utter);
-    toast(`음성 낭독 재생 중 (${langTag})`, 2200);
   }
 
   function renderMeditationSection() {
@@ -757,7 +752,7 @@
       container.innerHTML = `
         <div class="card">
           <p class="scripture-placeholder">
-            현재 오프라인 상태이거나 ${title}의 개역한글 본문을 불러오지 못했습니다.<br />
+            현재 오프라인 상태이거나 ${title}의 개역개정 본문을 불러오지 못했습니다.<br />
             (내장 전체 장: 마태복음 1장, 시편 23편 / 인터넷 연결 시 신·구약 66권 전체 장 자동 연동)
           </p>
           <button type="button" class="btn btn-primary-soft btn-sm mt-2" id="btnRetryChapter">↻ 다시 불러오기</button>
@@ -955,7 +950,7 @@
         <section class="canon-testament-block">
           <h2 class="canon-testament-title">
             <span class="badge ${tKey === 'OT' ? 'badge-ot' : 'badge-nt'}">${tKey === 'OT' ? '구약 39권' : '신약 27권'}</span>
-            <span>${tKey === 'OT' ? '구약 성경 (개역한글 → 히브리어 → 헬라어 → 아랍어 → 영어)' : '신약 성경 (개역한글 → 헬라어 → 히브리어 → 아랍어 → 영어)'}</span>
+            <span>${tKey === 'OT' ? '구약 성경 (개역개정 → 히브리어 → 헬라어 → 아랍어 → 영어)' : '신약 성경 (개역개정 → 헬라어 → 히브리어 → 아랍어 → 영어)'}</span>
           </h2>`;
 
       groups.forEach((catBooks, catName) => {
@@ -1053,8 +1048,8 @@
     const ref = window.KakaoParser.formatRef(book, state.chapter, state.verse, state.endVerse);
     const langs = getActiveLanguageList(book);
     const orderLabel = book.testament === 'OT'
-      ? '구약 순서: 개역한글 → 히브리어 → 헬라어 → 아랍어 → 영어'
-      : '신약 순서: 개역한글 → 헬라어 → 히브리어 → 아랍어 → 영어';
+      ? '구약 순서: 개역개정 → 히브리어 → 헬라어 → 아랍어 → 영어'
+      : '신약 순서: 개역개정 → 헬라어 → 히브리어 → 아랍어 → 영어';
 
     const lines = [
       `═══ kerygma 다국어 말씀 묵상 ═══`,
@@ -1208,7 +1203,7 @@
       }
       const ko = state.currentVerseTexts.ko;
       if (ko && ko.text) {
-        lines.push(`🇰🇷 개역한글`);
+        lines.push(`🇰🇷 개역개정`);
         lines.push(ko.text);
         lines.push('');
       }

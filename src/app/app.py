@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import re
+from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -77,3 +79,45 @@ def serve_favicon():
     if favicon.is_file():
         return FileResponse(str(favicon))
     raise HTTPException(status_code=204)
+
+
+@lru_cache(maxsize=66)
+def load_local_korean_book(book_id: int) -> dict:
+    directory = Path(os.getenv("KERYGMA_NKRV_DIR", "C:/ktai/개역개정-pdf, txt/개역개정-text"))
+    prefix = f"1-{book_id:02d}" if book_id <= 39 else f"2-{book_id - 39:02d}"
+    files = list(directory.glob(prefix + "*.txt"))
+    if len(files) != 1:
+        raise HTTPException(status_code=503, detail="개역개정 본문 파일을 확인해 주세요.")
+    raw = files[0].read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp949")
+    chapters = {}
+    current = None
+    for line in text.splitlines():
+        match = re.match(r"^\S*?(\d+):(\d+)\s*(.*)$", line.strip())
+        if match:
+            chapter, verse = int(match[1]), int(match[2])
+            current = chapters.setdefault(chapter, {})
+            if verse in current:
+                raise HTTPException(status_code=503, detail="개역개정 본문 절 번호가 중복되었습니다.")
+            current[verse] = match[3].strip()
+            last_verse = verse
+        elif current is not None:
+            continuation = re.sub(r"^\S*?\d+:\s*", "", line.strip())
+            if continuation:
+                current[last_verse] += " " + continuation
+    if not chapters:
+        raise HTTPException(status_code=503, detail="개역개정 파일 형식을 확인해 주세요.")
+    return chapters
+
+
+@app.get("/api/bible/local-korean/{book_id}/{chapter}", tags=["개역개정"])
+def local_korean_chapter(book_id: int, chapter: int):
+    if not 1 <= book_id <= 66 or chapter < 1:
+        raise HTTPException(status_code=422, detail="성경 권과 장을 확인해 주세요.")
+    verses = load_local_korean_book(book_id).get(chapter)
+    if verses is None:
+        raise HTTPException(status_code=404, detail="해당 장이 없습니다.")
+    return {"verses": verses, "source": "local", "edition": "개역개정 (사용자 제공 본문)"}
