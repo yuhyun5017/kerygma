@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kerygma</title>
+  <meta name="description" content="김재진 교수님 카카오톡 성경 구절 연동 · 구약/신약 원어 순서 자동 정렬 · 외국인 다국어(우즈벡·페르시아·싱할라 필수 포함) · 6대 신학 심층 묵상 · 절/장/권/성경 66권 확장 탐색" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Frank+Ruhl+Libre:wght@400;600;700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+KR:wght@400;600;700&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <button class="brand" id="btnHomeBrand" type="button" aria-label="홈으로 이동">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M14 24V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 14C14 9.5 17.5 6 22 6C22 10.5 18.5 14 14 14Z" fill="currentColor" opacity="0.9"/>
+              <path d="M14 17C14 12.8 10.6 9.5 6 9.5C6 13.7 9.4 17 14 17Z" fill="currentColor" opacity="0.65"/>
+              <path d="M7 24H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">kerygma</span>
+            <span class="brand-subtitle">김재진 교수님 카톡 성경 연동 · 다국어 심층 묵상</span>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <button class="btn btn-primary-soft" id="btnOpenKakao" type="button" title="카카오톡 메시지 붙여넣기 또는 파일 불러오기">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72l-.96 3.53c-.08.28.24.51.49.35l4.19-2.77c.52.06 1.06.1 1.6.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+            </svg>
+            <span class="btn-label">카톡 말씀 입력</span>
+          </button>
+
+          <button class="btn btn-primary" id="btnQuickSend" type="button" title="다른 사람에게 카톡·텔레그램·왓츠앱·문자·이메일·카드로 바로 보내기">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            <span class="btn-label">바로 보내기</span>
+          </button>
+
+          <button class="btn btn-ghost" id="btnOpenPrint" type="button" title="선택 언어 및 묵상 인쇄·파일 저장">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V2h12v7"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span class="btn-label hide-sm">인쇄·저장</span>
+          </button>
+
+          <button class="btn btn-icon" id="btnFontDecrease" type="button" title="글자 작게" aria-label="글자 작게">가-</button>
+          <button class="btn btn-icon" id="btnFontIncrease" type="button" title="글자 크게" aria-label="글자 크게">가+</button>
+          <button class="btn btn-icon" id="btnCycleTheme" type="button" title="테마 전환 (라이트/양피지/다크)" aria-label="테마 전환">
+            <span id="themeIcon">☀️</span>
+          </button>
+          <button class="btn btn-icon" id="btnOpenSettings" type="button" title="설정 및 자동 연동 안내" aria-label="설정">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KakaoTalk Quick Receiver Banner -->
+    <section class="kakao-strip no-print" aria-label="카카오톡 구절 수신 바">
+      <div class="kakao-strip-inner">
+        <div class="kakao-badge">
+          <span class="kakao-dot" aria-hidden="true"></span>
+          <strong>김재진 교수님</strong>
+          <span class="kakao-badge-sub" id="kakaoLastSender">수신 구절 빠른 입력</span>
+        </div>
+
+        <form class="kakao-form" id="quickKakaoForm">
+          <input
+            type="text"
+            id="quickKakaoInput"
+            class="kakao-input"
+            placeholder="카톡 메시지나 성경 구절을 붙여넣으세요 (예: 마태복음 1장 1절, 창 1:1, 시편 23:1, 요3:16)"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">묵상 열기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnPasteClipboard" title="클립보드에서 바로 붙여넣기">붙여넣기</button>
+        </form>
+
+        <div class="kakao-presets" id="kakaoPresets" aria-label="예시 카톡 구절"></div>
+      </div>
+    </section>
+
+    <!-- Breadcrumb & 4-Level Scope Expansion Bar -->
+    <nav class="scope-nav no-print" aria-label="성경 범위 확장 탐색">
+      <div class="scope-nav-inner">
+        <div class="breadcrumb" id="breadcrumbNav"></div>
+
+        <div class="scope-tabs" role="tablist" aria-label="보기 단위 선택">
+          <button class="scope-tab" role="tab" data-view="verse" id="tabVerse" aria-selected="true">
+            <span class="tab-icon">✦</span>
+            <span>절 심층 묵상</span>
+          </button>
+          <button class="scope-tab" role="tab" data-view="chapter" id="tabChapter" aria-selected="false">
+            <span class="tab-icon">▤</span>
+            <span id="tabChapterLabel">장 전체</span>
+          </button>
+          <button class="scope-tab" role="tab" data-view="book" id="tabBook" aria-selected="false">
+            <span class="tab-icon">◫</span>
+            <span id="tabBookLabel">권 전체</span>
+          </button>
+          <button class="scope-tab" role="tab" data-view="canon" id="tabCanon" aria-selected="false">
+            <span class="tab-icon">◈</span>
+            <span>신·구약 66권</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Print-only Header -->
+    <div class="print-header print-only">
+      <div class="print-kicker">kerygma 다국어 말씀 묵상지</div>
+      <h1 id="printTitle">마태복음 1장 1절</h1>
+      <p id="printMeta"></p>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-container" id="mainContainer">
+      <!-- Dynamic status banner (API loading / offline / notice) -->
+      <div class="status-toast no-print" id="statusToast" hidden></div>
+
+      <!-- VIEW 1: Verse Deep Meditation -->
+      <section id="viewVerse" class="view-section active" aria-label="절 심층 묵상">
+        <!-- Hero Passage Card -->
+        <div class="passage-hero card">
+          <div class="passage-hero-top">
+            <div class="passage-badges" id="passageBadges"></div>
+            <div class="passage-nav-arrows no-print">
+              <button class="btn btn-outline btn-xs" id="btnPrevVerse" type="button">← 이전 절</button>
+              <button class="btn btn-outline btn-xs" id="btnNextVerse" type="button">다음 절 →</button>
+              <button class="btn btn-ghost btn-xs" id="btnToggleBookmark" type="button" title="북마크">☆ 저장</button>
+              <button class="btn btn-primary-soft btn-xs" id="btnHeroSend" type="button" title="이 구절과 묵상을 다른 사람에게 바로 보내기">↗ 보내기</button>
+            </div>
+          </div>
+
+          <div class="passage-title-row">
+            <div>
+              <h1 class="passage-title" id="verseHeroTitle">마태복음 1장 1절</h1>
+              <p class="passage-subtitle" id="verseHeroSubtitle"></p>
+            </div>
+            <div class="expand-quick-actions no-print">
+              <button class="btn btn-primary-soft btn-sm" id="btnExpandChapter" type="button">
+                이 장 전체 확장 보기 →
+              </button>
+              <button class="btn btn-outline btn-sm" id="btnExpandBook" type="button">
+                이 권 전체 보기
+              </button>
+              <button class="btn btn-outline btn-sm" id="btnExpandCanon" type="button">
+                신·구약 전체
+              </button>
+            </div>
+          </div>
+
+          <!-- Kakao Original Message Context (when received) -->
+          <div class="kakao-msg-box" id="kakaoMsgBox" hidden>
+            <span class="kakao-msg-label">수신 카톡 원문</span>
+            <p class="kakao-msg-text" id="kakaoMsgText"></p>
+          </div>
+        </div>
+
+        <!-- Language Ordering & Foreign Resident Language Selector -->
+        <section class="lang-control card no-print" aria-label="언어 정렬 및 외국인 언어 선택">
+          <div class="lang-control-header">
+            <div>
+              <h2 class="section-mini-title">
+                다국어 성경 본문 출력 설정
+                <span class="order-pill" id="orderRuleBadge">신약 순서: 개역한글 → 헬라어 → 히브리어 → 아랍어 → 영어</span>
+              </h2>
+              <p class="section-mini-desc">
+                구약·신약에 따라 기본 5개 언어 순서가 자동 정렬되며, 한국 거주 외국인 언어를 자유롭게 선택해 함께 출력할 수 있습니다.
+              </p>
+            </div>
+            <div class="lang-control-actions">
+              <button class="btn btn-outline btn-xs" id="btnSelectRequiredForeign" type="button">필수 3개국어(우즈벡·이란·스리랑카)</button>
+              <button class="btn btn-ghost btn-xs" id="btnClearForeign" type="button">외국어 해제</button>
+              <button class="btn btn-ghost btn-xs" id="btnRefreshApi" type="button" title="온라인 API에서 최신 본문 다시 불러오기">↻ 본문 새로고침</button>
+            </div>
+          </div>
+
+          <div class="lang-selector-group">
+            <div class="lang-group-label">핵심 5개 언어 <span class="muted">(구약/신약 자동 순서)</span></div>
+            <div class="chip-row" id="coreLangChips"></div>
+          </div>
+
+          <div class="lang-selector-group">
+            <div class="lang-group-label">필수 포함 외국인 언어 <span class="required-tag">필수</span></div>
+            <div class="chip-row" id="requiredForeignChips"></div>
+          </div>
+
+          <div class="lang-selector-group">
+            <div class="lang-group-label">추가 한국 거주 외국인 언어 <span class="muted">(다문화 선교·이웃 나눔용)</span></div>
+            <div class="chip-row" id="extraForeignChips"></div>
+          </div>
+        </section>
+
+        <!-- Parallel Scripture Cards Container -->
+        <section class="scripture-stack" id="scriptureStack" aria-label="다국어 성경 본문"></section>
+
+        <!-- Deep 6-Axis Theological Meditation Section -->
+        <section class="meditation-section" id="meditationSection" aria-label="6대 신학 심층 묵상">
+          <div class="section-heading-row">
+            <div>
+              <span class="eyebrow">초원 묵상 × 케리그마 신학 깊이</span>
+              <h2 class="section-title" id="meditationTitle">신학적 심층 묵상</h2>
+            </div>
+            <div class="meditation-actions no-print">
+              <span class="provenance-badge" id="meditationProvenance"></span>
+              <button class="btn btn-outline btn-xs" id="btnGenerateAI" type="button" title="설정에서 Gemini/OpenAI API 키를 등록하면 이 구절 맞춤 AI 심층 묵상을 생성합니다">
+                ✦ AI 맞춤 심층 묵상 생성
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Theological Dimension Cards -->
+          <div class="theology-grid" id="theologyGrid"></div>
+
+          <!-- Word Study / Key Theological Terms -->
+          <div class="card word-study-card" id="wordStudyCard" hidden>
+            <div class="card-header-inline">
+              <h3>핵심 원어·신학 개념 연구</h3>
+              <span class="muted small">원문 어휘와 구속사적 의미</span>
+            </div>
+            <div class="word-study-list" id="wordStudyList"></div>
+          </div>
+
+          <!-- Cross References -->
+          <div class="card cross-ref-card" id="crossRefCard" hidden>
+            <div class="card-header-inline">
+              <h3>연관 성경 구절 (성경으로 성경을 해석하기)</h3>
+              <span class="muted small">클릭하면 해당 구절의 다국어·묵상으로 이동합니다</span>
+            </div>
+            <div class="cross-ref-list" id="crossRefList"></div>
+          </div>
+
+          <!-- Chowon Style Prayer & Reflection + Personal QT Note -->
+          <div class="qt-bottom-grid">
+            <div class="card qt-card">
+              <div class="card-header-inline">
+                <h3>오늘의 묵상 질문과 기도</h3>
+                <span class="sprout-badge" id="sproutBadge">🌱 묵상 기록 0일</span>
+              </div>
+              <ul class="reflection-questions" id="reflectionQuestions"></ul>
+              <div class="prayer-box" id="prayerBox"></div>
+            </div>
+
+            <div class="card qt-card no-print">
+              <div class="card-header-inline">
+                <h3>나의 묵상 노트</h3>
+                <span class="muted small" id="noteSavedStatus">자동 저장됨</span>
+              </div>
+              <textarea
+                id="personalNoteInput"
+                class="note-textarea"
+                rows="6"
+                placeholder="오늘 김재진 교수님을 통해 주신 말씀과, 묵상 중 하나님께서 나에게 깨닫게 하신 뜻·실천할 내용을 기록해 보세요..."
+              ></textarea>
+              <div class="note-footer">
+                <button class="btn btn-primary btn-sm" id="btnSaveNote" type="button">묵상 완료 & 저장</button>
+                <button class="btn btn-ghost btn-xs" id="btnCopyAll" type="button">전체 묵상 복사</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- VIEW 2: Chapter View -->
+      <section id="viewChapter" class="view-section" aria-label="장 전체 보기" hidden>
+        <div class="card chapter-header-card">
+          <div class="passage-hero-top">
+            <div class="passage-badges" id="chapterBadges"></div>
+            <div class="passage-nav-arrows no-print">
+              <button class="btn btn-outline btn-xs" id="btnPrevChapter" type="button">← 이전 장</button>
+              <button class="btn btn-outline btn-xs" id="btnNextChapter" type="button">다음 장 →</button>
+            </div>
+          </div>
+          <div class="passage-title-row">
+            <div>
+              <h1 class="passage-title" id="chapterTitle">마태복음 1장 전체</h1>
+              <p class="passage-subtitle" id="chapterSubtitle"></p>
+            </div>
+            <div class="chapter-controls no-print">
+              <label class="toggle-inline">
+                <input type="checkbox" id="chkChapterMultilang" checked />
+                <span>다국어 대조 함께 보기</span>
+              </label>
+              <button class="btn btn-outline btn-sm" id="btnChapterToBook" type="button">이 권 전체 보기</button>
+              <button class="btn btn-primary-soft btn-sm" id="btnChapterPrint" type="button">장 전체 인쇄</button>
+            </div>
+          </div>
+          <p class="chapter-summary-box" id="chapterSummaryBox"></p>
+        </div>
+
+        <div class="chapter-verses-container" id="chapterVersesContainer"></div>
+      </section>
+
+      <!-- VIEW 3: Book View -->
+      <section id="viewBook" class="view-section" aria-label="권 전체 보기" hidden>
+        <div class="card book-hero-card" id="bookHeroCard"></div>
+
+        <div class="card book-chapters-card">
+          <div class="card-header-inline">
+            <h2 class="section-mini-title" id="bookChaptersHeading">장 선택 (전체 보기)</h2>
+            <span class="muted small">장 번호를 클릭하면 해당 장 전체로 확장됩니다</span>
+          </div>
+          <div class="chapter-grid" id="bookChapterGrid"></div>
+        </div>
+
+        <div class="theology-grid" id="bookTheologyGrid"></div>
+
+        <div class="card book-preview-card no-print">
+          <div class="card-header-inline">
+            <h2 class="section-mini-title">이 권 전체 읽기 (연속 장 펼치기)</h2>
+            <div class="inline-actions">
+              <button class="btn btn-primary-soft btn-xs" id="btnLoadBookPreview" type="button">1장~순차 본문 불러오기</button>
+              <button class="btn btn-ghost btn-xs" id="btnBookToCanon" type="button">신·구약 66권 전체로</button>
+            </div>
+          </div>
+          <p class="muted small" id="bookPreviewHint">
+            장별 본문을 한 화면에서 이어 읽을 수 있습니다. 장이 많은 책(예: 시편 150편, 이사야 66장)은 3장씩 나누어 불러옵니다.
+          </p>
+          <div id="bookSequentialContainer" class="book-sequential"></div>
+          <div class="text-center" id="bookLoadMoreWrap" hidden>
+            <button class="btn btn-outline btn-sm" id="btnLoadMoreChapters" type="button">다음 3장 더 불러오기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Full Canon (OT 39 + NT 27 = 66 Books) -->
+      <section id="viewCanon" class="view-section" aria-label="신구약 성경 66권 전체" hidden>
+        <div class="card canon-header-card">
+          <div class="passage-title-row">
+            <div>
+              <span class="eyebrow">구약 39권 · 신약 27권 (총 66권)</span>
+              <h1 class="passage-title">신·구약 성경 전체 탐색</h1>
+              <p class="passage-subtitle">어느 책이든 선택하면 구약/신약 원어 순서가 자동 적용되며 권 → 장 → 절로 확장됩니다.</p>
+            </div>
+            <div class="canon-search-wrap no-print">
+              <input type="search" id="canonSearchInput" class="canon-search" placeholder="성경 권 이름 검색 (예: 마태, 창세기, 시편, 로마서)" />
+            </div>
+          </div>
+
+          <div class="canon-filter-row no-print">
+            <button class="filter-chip active" data-testament="all" type="button">전체 66권</button>
+            <button class="filter-chip" data-testament="OT" type="button">구약 39권 (한→히→헬→아→영)</button>
+            <button class="filter-chip" data-testament="NT" type="button">신약 27권 (한→헬→히→아→영)</button>
+          </div>
+        </div>
+
+        <div id="canonGridContainer"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation (Chowon App Inspired) -->
+    <nav class="mobile-bottom-nav no-print" aria-label="모바일 하단 메뉴">
+      <button type="button" data-view="verse" class="active">
+        <span>✦</span><small>절 묵상</small>
+      </button>
+      <button type="button" data-view="chapter">
+        <span>▤</span><small>장 전체</small>
+      </button>
+      <button type="button" data-view="book">
+        <span>◫</span><small>권 전체</small>
+      </button>
+      <button type="button" data-view="canon">
+        <span>◈</span><small>66권</small>
+      </button>
+      <button type="button" id="mobileBtnKakao">
+        <span>💬</span><small>카톡입력</small>
+      </button>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="site-footer no-print">
+      <div class="footer-inner">
+        <p><strong>kerygma</strong> · 초원 성경앱의 따뜻하고 직관적인 UX를 참고하고, 성경적·조직신학적·역사신학적·실천신학적 묵상을 담았습니다.</p>
+        <p class="small muted">성경 본문 데이터: 내장 핵심 본문 + 공개 성경 API(bolls.life · bible.helloao.org · wldeh/bible-api) 연동 · 개인 노트와 기록은 브라우저(localStorage)에만 안전하게 저장됩니다.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: KakaoTalk Input / .txt Export / History -->
+  <div class="modal-backdrop" id="modalKakao" hidden role="dialog" aria-modal="true" aria-labelledby="modalKakaoTitle">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalKakaoTitle">카카오톡 성경 구절 수신 · 분석</h2>
+          <p class="muted small">김재진 교수님께 온 카톡 메시지나 대화 내보내기(.txt) 파일을 불러오면 자동으로 구절을 추출합니다.</p>
+        </div>
+        <button class="btn-close" data-close="modalKakao" aria-label="닫기">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab active" data-ktab="paste">메시지 붙여넣기</button>
+          <button type="button" class="modal-tab" data-ktab="file">카톡 대화(.txt) 불러오기</button>
+          <button type="button" class="modal-tab" data-ktab="history">수신 기록 <span id="historyCountBadge"></span></button>
+          <button type="button" class="modal-tab" data-ktab="auto">자동 연동 방법</button>
+        </div>
+
+        <!-- Tab 1: Paste -->
+        <div class="modal-tab-pane active" id="ktab-paste">
+          <label class="field-label" for="kakaoModalTextarea">카카오톡 메시지 원문</label>
+          <textarea
+            id="kakaoModalTextarea"
+            class="field-textarea"
+            rows="5"
+            placeholder="예시:&#10;[김재진 교수님] [오전 7:20] 사랑하는 성도 여러분, 오늘 아침 말씀은 마태복음 1장 1절입니다. '아브라함과 다윗의 자손 예수 그리스도의 계보라'&#10;또는: 창 1:1 / 시편 23편 1절 / 요한복음 3:16 / 로마서 8장 28절"
+          ></textarea>
+          <div class="parse-preview" id="kakaoParsePreview" hidden></div>
+          <div class="modal-actions-row">
+            <button class="btn btn-primary" id="btnParseKakaoModal" type="button">구절 추출 & 묵상 열기</button>
+            <button class="btn btn-outline" id="btnInsertSampleKakao" type="button">예시 카톡 넣기</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Upload .txt -->
+        <div class="modal-tab-pane" id="ktab-file" hidden>
+          <div class="upload-dropzone" id="kakaoDropzone">
+            <p class="upload-title">PC/모바일 카카오톡 「대화 내용 내보내기 (.txt)」 파일 선택</p>
+            <p class="muted small">김재진 교수님과의 대화방(또는 단체방) 내보내기 파일을 넣으면 성경 구절이 담긴 메시지를 자동으로 찾아 목록화합니다.</p>
+            <label class="btn btn-primary-soft btn-sm mt-2">
+              파일 선택하기
+              <input type="file" id="kakaoFileInput" accept=".txt,.csv,text/plain" hidden />
+            </label>
+          </div>
+          <div class="filter-sender-row">
+            <label class="field-label-inline" for="senderFilterInput">보낸 사람 필터:</label>
+            <input type="text" id="senderFilterInput" class="field-input-sm" value="김재진" placeholder="이름 입력 (비우면 전체)" />
+          </div>
+          <div class="extracted-list" id="kakaoExtractedList"></div>
+        </div>
+
+        <!-- Tab 3: History -->
+        <div class="modal-tab-pane" id="ktab-history" hidden>
+          <div class="history-header-row">
+            <span class="muted small">최근 입력하거나 북마크한 구절 목록입니다.</span>
+            <button class="btn btn-ghost btn-xs" id="btnClearHistory" type="button">기록 비우기</button>
+          </div>
+          <div class="extracted-list" id="kakaoHistoryList"></div>
+        </div>
+
+        <!-- Tab 4: Live Automation Guide -->
+        <div class="modal-tab-pane" id="ktab-auto" hidden>
+          <div class="info-callout">
+            <h4>카카오톡 공식 보안 정책과 실전 연동 방법</h4>
+            <p>카카오톡은 개인 채팅 수신을 외부 웹페이지로 직접 열람할 수 없도록 제한합니다. 아래 3가지 방법으로 가장 간편하게 연동할 수 있습니다.</p>
+          </div>
+          <ol class="guide-steps">
+            <li>
+              <strong>즉시 URL 파라미터 연동 (가장 추천 — MacroDroid / Tasker / iOS 단축어)</strong><br />
+              모바일 알림에 「김재진」이 포함되고 성경 구절이 들어있을 때, 아래 주소로 브라우저를 자동으로 열도록 설정하세요.<br />
+              <code class="code-block" id="exampleDeepLink">?ref=마태복음+1:1&amp;sender=김재진+교수님&amp;msg=오늘의+말씀+마태복음+1장+1절</code>
+            </li>
+            <li>
+              <strong>카카오톡 「대화 내보내기(.txt)」 일괄 불러오기</strong><br />
+              PC 카카오톡 → 교수님 채팅방 메뉴(≡) → 대화 내용 → 대화 내보내기(.txt) → 위 두 번째 탭에 올리면 구절 목록이 자동 추출됩니다.
+            </li>
+            <li>
+              <strong>클립보드 한 번에 붙여넣기</strong><br />
+              카톡 메시지를 복사한 뒤 상단 바의 <strong>「붙여넣기」</strong> 버튼만 누르면 구약/신약 순서 정렬 + 다국어 + 6대 신학 묵상이 즉시 열립니다.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Direct Send / Print / Export -->
+  <div class="modal-backdrop" id="modalPrint" hidden role="dialog" aria-modal="true" aria-labelledby="modalPrintTitle">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalPrintTitle">다른 사람에게 바로 보내기 · 출력</h2>
+          <p class="muted small">선택된 핵심 언어(구약/신약 자동 순서)와 외국인 언어를 원하는 형식으로 바로 전달하거나 인쇄할 수 있습니다.</p>
+        </div>
+        <button class="btn-close" data-close="modalPrint" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab active" data-stab="send">↗ 바로 보내기</button>
+          <button type="button" class="modal-tab" data-stab="print">🖨️ 인쇄 · 파일 저장</button>
+        </div>
+
+        <!-- Tab 1: Direct Send -->
+        <div class="share-tab-pane active" id="stab-send">
+          <div class="export-summary" id="exportSummary"></div>
+
+          <div class="share-mode-row" role="group" aria-label="전송 형식 선택">
+            <button type="button" class="share-mode-chip active" data-share-mode="compact">간편 카톡 전송</button>
+            <button type="button" class="share-mode-chip" data-share-mode="foreign">외국인 이웃용</button>
+            <button type="button" class="share-mode-chip" data-share-mode="full">종합 묵상지 전체</button>
+            <button type="button" class="share-mode-chip" data-share-mode="link">공유 링크만</button>
+          </div>
+
+          <div class="share-greeting-row">
+            <label class="field-label-inline" for="shareGreetingInput">받는 분 인사말(선택):</label>
+            <input type="text" id="shareGreetingInput" class="field-input" placeholder="예: 오늘 김재진 교수님께서 주신 은혜로운 말씀을 나눕니다. 평안한 하루 보내세요!" />
+          </div>
+
+          <div>
+            <div class="share-preview-head">
+              <label class="field-label" for="sharePreviewTextarea" style="margin:0;">보낼 메시지 미리보기 (직접 수정 가능)</label>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnResetSharePreview">자동 내용으로 초기화</button>
+            </div>
+            <textarea id="sharePreviewTextarea" class="field-textarea share-preview-box" rows="7"></textarea>
+          </div>
+
+          <div class="send-channel-grid">
+            <button class="btn send-btn send-native" id="btnSendNative" type="button">
+              <span>📱</span><span>기기 공유 창 열기<small>카톡·문자·기타 앱</small></span>
+            </button>
+            <button class="btn send-btn send-kakao" id="btnSendKakao" type="button">
+              <span>💬</span><span>카카오톡으로 보내기<small>복사 + 카톡 열기</small></span>
+            </button>
+            <button class="btn send-btn send-telegram" id="btnSendTelegram" type="button">
+              <span>✈️</span><span>Telegram 보내기<small>우즈벡·이란 이웃 추천</small></span>
+            </button>
+            <button class="btn send-btn send-whatsapp" id="btnSendWhatsapp" type="button">
+              <span>🟢</span><span>WhatsApp 보내기<small>스리랑카·해외 이웃</small></span>
+            </button>
+            <button class="btn send-btn send-sms" id="btnSendSms" type="button">
+              <span>📲</span><span>문자(SMS) 보내기<small>기본 문자 앱 열기</small></span>
+            </button>
+            <button class="btn send-btn send-email" id="btnSendEmail" type="button">
+              <span>✉️</span><span>이메일 보내기<small>메일 앱 열기</small></span>
+            </button>
+            <button class="btn send-btn send-link" id="btnCopyShareLink" type="button">
+              <span>🔗</span><span>공유 링크 복사<small>구절+선택 언어 유지</small></span>
+            </button>
+            <button class="btn send-btn send-card" id="btnDownloadCardPng" type="button">
+              <span>🖼️</span><span>말씀 카드 저장<small>카톡 사진 전송용 PNG</small></span>
+            </button>
+          </div>
+          <p class="muted small" style="margin:0;">※ 「말씀 카드 저장」은 개역한글과 선택한 외국어가 담긴 초원 감성 PNG 이미지를 만들어 주며, PC·모바일에서 카톡·SNS 사진으로 바로 보낼 수 있습니다.</p>
+        </div>
+
+        <!-- Tab 2: Print / File Save -->
+        <div class="share-tab-pane" id="stab-print" hidden>
+          <div class="export-options">
+            <label class="toggle-row">
+              <input type="checkbox" id="chkPrintIncludeMeditation" checked />
+              <span>6대 신학 심층 묵상 내용 함께 출력</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chkPrintIncludeNote" checked />
+              <span>나의 묵상 노트 함께 출력</span>
+            </label>
+          </div>
+          <div class="export-btn-grid">
+            <button class="btn btn-primary" id="btnDoPrint" type="button">🖨️ A4 묵상지 인쇄 / PDF 저장</button>
+            <button class="btn btn-primary-soft" id="btnCopyFormatted" type="button">📋 카톡·문서용 텍스트 복사</button>
+            <button class="btn btn-outline" id="btnDownloadTxt" type="button">⬇ TXT 파일 다운로드</button>
+            <button class="btn btn-outline" id="btnDownloadHtml" type="button">⬇ 인쇄용 HTML 다운로드</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Settings (Theme, API, Optional AI Key) -->
+  <div class="modal-backdrop" id="modalSettings" hidden role="dialog" aria-modal="true" aria-labelledby="modalSettingsTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalSettingsTitle">환경 설정 및 API 연동</h2>
+          <p class="muted small">모든 설정은 사용자 브라우저(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+        </div>
+        <button class="btn-close" data-close="modalSettings" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="field-label">화면 테마 (초원 가독성 스타일)</label>
+          <div class="theme-picker">
+            <button type="button" class="theme-option" data-set-theme="light">☀️ 초원 라이트</button>
+            <button type="button" class="theme-option" data-set-theme="sepia">📜 양피지 묵상</button>
+            <button type="button" class="theme-option" data-set-theme="dark">🌙 야간 다크</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="toggle-row">
+            <input type="checkbox" id="chkEnableLiveApi" checked />
+            <span>온라인 공개 성경 API 자동 연동 (66권 전체 장·절 및 다국어 실시간 조회)</span>
+          </label>
+          <p class="muted small">인터넷이 연결되어 있으면 `bolls.life`, `bible.helloao.org`, `wldeh/bible-api`에서 누락된 장·절과 외국인 성경 본문을 자동으로 가져와 캐시합니다.</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="toggle-row">
+            <input type="checkbox" id="chkEnableAutoTranslate" checked />
+            <span>다국어 성경 본문 미지원 시 자동 번역 보조 사용 (우즈벡·페르시아·싱할라 등)</span>
+          </label>
+          <p class="muted small">공개 API에 공식 번역본이 없는 특정 절은 MyMemory 등 공개 번역 API로 보조 번역하며 반드시 <strong>「자동번역(검수 필요)」</strong> 배지를 표시합니다.</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="field-label" for="aiApiKeyInput">선택 사항: Gemini API 키 (절별 AI 심층 신학 묵상 실시간 생성용)</label>
+          <input type="password" id="aiApiKeyInput" class="field-input" placeholder="AIza... (비워두면 내장 구절/권별 신학 묵상 사용)" />
+          <p class="muted small">본인의 Google Gemini API 키를 넣으면 어떤 구절이든 저자·원수신자·시대배경·성서/조직/역사/실천신학 묵상을 실시간으로 생성합니다.</p>
+        </div>
+
+        <div class="modal-actions-row">
+          <button class="btn btn-primary" id="btnSaveSettings" type="button">설정 저장</button>
+          <button class="btn btn-ghost" id="btnClearCache" type="button">성경 캐시 비우기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/bible-books.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/kakao-parser.js"></script>
+  <script src="js/bible-api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
