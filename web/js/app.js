@@ -38,7 +38,7 @@
     canonFilter: 'all',
     canonSearch: '',
     kakaoSender: '김재진 교수님',
-    kakaoMessage: window.KAKAO_PRESETS[0].message,
+    kakaoMessage: '',
     selectedCore: readStore(STORAGE_KEYS.coreLangs, ['ko', 'he', 'el', 'ar', 'en']),
     selectedForeign: readStore(STORAGE_KEYS.foreignLangs, ['uz', 'fa', 'si']), // 필수 3개국어 기본 선택!
     chapterMultilang: true,
@@ -205,7 +205,7 @@
     if (meta.fromKakao) {
       state.kakaoSender = meta.sender || '김재진 교수님';
       state.kakaoMessage = meta.message || '';
-      $('kakaoLastSender').textContent = `최근 수신: ${window.KakaoParser.formatRef(book, clampedCh, clampedV)}`;
+      if ($('kakaoLastSender')) $('kakaoLastSender').textContent = `최근 수신: ${window.KakaoParser.formatRef(book, clampedCh, clampedV)}`;
       pushHistory(bookId, clampedCh, clampedV, state.kakaoSender, state.kakaoMessage);
     } else if (meta.recordHistory) {
       pushHistory(bookId, clampedCh, clampedV, '', '');
@@ -1527,10 +1527,6 @@
   // Event Binding
   function bindEvents() {
     $('btnHomeBrand').onclick = () => navigateTo(40, 1, 1, 'verse');
-    $('btnOpenKakao').onclick = () => openModal('modalKakao');
-    $('mobileBtnKakao').onclick = () => openModal('modalKakao');
-    $('btnQuickSend').onclick = () => openModal('modalPrint', 'send');
-    $('btnHeroSend').onclick = () => openModal('modalPrint', 'send');
     $('btnOpenPrint').onclick = () => openModal('modalPrint', 'print');
     $('btnOpenSettings').onclick = () => openModal('modalSettings');
 
@@ -1558,27 +1554,6 @@
         saveSettings(); applyThemeAndScale();
       };
     });
-
-    // Quick Kakao Form
-    $('quickKakaoForm').onsubmit = e => {
-      e.preventDefault();
-      handleKakaoTextSubmit($('quickKakaoInput').value);
-    };
-
-    $('btnPasteClipboard').onclick = async () => {
-      try {
-        const clip = await navigator.clipboard.readText();
-        if (clip) {
-          $('quickKakaoInput').value = clip;
-          handleKakaoTextSubmit(clip);
-        } else {
-          toast('클립보드가 비어 있습니다.');
-        }
-      } catch {
-        toast('브라우저 보안 설정으로 직접 Ctrl+V로 붙여넣어 주세요.');
-        $('quickKakaoInput').focus();
-      }
-    };
 
     // Scope Tabs & Mobile Bottom Nav
     document.querySelectorAll('.scope-tab, .mobile-bottom-nav button[data-view]').forEach(btn => {
