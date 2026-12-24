@@ -11,7 +11,9 @@
     aiMeditations: 'ck_ai_med_v1',
     qtDays: 'ck_qt_days_v1',
     foreignLangs: 'ck_foreign_langs_v1',
-    coreLangs: 'ck_core_langs_v1'
+    coreLangs: 'ck_core_langs_v1',
+    lastPassage: 'ck_last_passage_v1',
+    addedLanguages: 'ck_added_languages_v1'
   };
 
   function readStore(key, fallback) {
@@ -27,6 +29,32 @@
       localStorage.setItem(key, JSON.stringify(val));
     } catch {}
   }
+
+  const ADDITIONAL_MISSION_LANGUAGES = [
+    ['es', '스페인어', 'spa'], ['fr', '프랑스어', 'fra'],
+    ['de', '독일어', 'deu'], ['pt', '포르투갈어', 'por'],
+    ['it', '이탈리아어', 'ita'], ['hi', '힌디어', 'hin'],
+    ['bn', '벵골어', 'ben'], ['ur', '우르두어', 'urd'],
+    ['tr', '튀르키예어', 'tur'], ['uk', '우크라이나어', 'ukr'],
+    ['pl', '폴란드어', 'pol'], ['sw', '스와힐리어', 'swh'],
+    ['am', '암하라어', 'amh'], ['te', '텔루구어', 'tel'],
+    ['ml', '말라얄람어', 'mal'], ['kn', '칸나다어', 'kan'],
+    ['ms', '말레이어', 'zlm'], ['lo', '라오어', 'lao'],
+    ['ps', '파슈토어', 'pus'], ['ro', '루마니아어', 'ron'],
+    ['nl', '네덜란드어', 'nld'], ['sv', '스웨덴어', 'swe']
+  ];
+  function registerMissionLanguage(item) {
+    const [code, name, iso] = item;
+    if (window.LANG_MAP[code]) return;
+    const lang = { code, name, nativeName: name, group: 'extra_foreign',
+      editionOT: name + ' 성경', editionNT: name + ' 성경',
+      dir: ['ur', 'ps'].includes(code) ? 'rtl' : 'ltr',
+      ttsLang: code, apiLang: code, bollsPreferred: [], helloaoLangs: [iso] };
+    window.LANGUAGES.push(lang);
+    window.LANG_MAP[code] = lang;
+  }
+  const storedLanguages = readStore(STORAGE_KEYS.addedLanguages, []);
+  ADDITIONAL_MISSION_LANGUAGES.filter(item => Array.isArray(storedLanguages) && storedLanguages.includes(item[0])).forEach(registerMissionLanguage);
 
   // Application State
   const state = {
@@ -552,6 +580,7 @@
     const med = resolveMeditation(book, state.chapter, state.verse);
     state.currentMeditation = med;
 
+    $('meditationPassageRef').textContent = window.KakaoParser.formatRef(book, state.chapter, state.verse, state.endVerse);
     $('meditationTitle').textContent = med.title;
     $('meditationProvenance').textContent = med.provenance;
 
@@ -958,6 +987,10 @@
 
   // Master Render
   function renderAll() {
+    writeStore(STORAGE_KEYS.lastPassage, {
+      bookId: state.bookId, chapter: state.chapter, verse: state.verse,
+      endVerse: state.endVerse, view: state.view
+    });
     applyThemeAndScale();
     renderNav();
 
@@ -998,7 +1031,7 @@
   }
 
   // Clipboard & Export Helpers
-  async function copyText(str) {
+  async function copyText(str, showAngel = true) {
     try {
       await navigator.clipboard.writeText(str);
       toast('클립보드에 복사되었습니다.');
@@ -1007,10 +1040,12 @@
       ta.value = str;
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      const copied = document.execCommand('copy');
       ta.remove();
-      toast('클립보드에 복사되었습니다.');
+      if (!copied) { toast('복사하지 못했습니다. 나눌 말씀을 직접 선택해 복사해 주세요.'); }
+      else toast('클립보드에 복사되었습니다.');
     }
+    if (showAngel) openAngel(str);
   }
 
   function buildExportText(includeMeditation = true, includeNote = true) {
@@ -1489,6 +1524,140 @@
     });
   }
 
+  function openAngel(text) {
+    if (typeof text === 'string') {
+      $('angelShareText').value = text;
+      $('angelMessage').textContent = '나눌 말씀이 준비됐어요. 내용을 확인하고 SNS를 선택해 주세요.';
+    }
+    $('angelPanel').hidden = false;
+    $('angelLauncher').setAttribute('aria-expanded', 'true');
+  }
+
+  function bindAngel() {
+    function closeAngel() {
+      $('angelPanel').hidden = true;
+      $('angelLauncher').setAttribute('aria-expanded', 'false');
+      $('angelLauncher').focus();
+    }
+    $('angelLauncher').onclick = () => $('angelPanel').hidden ? openAngel() : closeAngel();
+    $('angelClose').onclick = closeAngel;
+    $('angelPanel').onkeydown = event => { if (event.key === 'Escape') closeAngel(); };
+    $('angelChatForm').onsubmit = event => {
+      event.preventDefault();
+      const question = $('angelChatInput').value.trim();
+      if (!question) return;
+      $('angelMessage').textContent = /복사|공유|보내|카카오|페이스|인스타|틱톡|threads/i.test(question)
+        ? '본문의 복사를 누른 뒤 아래 SNS를 선택하세요. Threads에는 내용이 입력되고, 다른 SNS에는 복사된 말씀을 붙여넣으세요. 휴대폰은 다른 앱 버튼으로 공유할 수 있어요.'
+        : '저는 말씀 복사와 SNS 나눔을 안내하는 도우미예요. 성경 해설은 화면의 심층 묵상을 이용해 주세요.';
+      $('angelChatInput').value = '';
+    };
+    document.querySelectorAll('[data-angel-social]').forEach(button => {
+      button.onclick = async () => {
+        const text = $('angelShareText').value.trim();
+        if (!text) { $('angelMessage').textContent = '먼저 본문을 복사하거나 나눌 말씀을 입력해 주세요.'; return; }
+        const platform = button.dataset.angelSocial;
+        if (platform === 'native') {
+          if (navigator.share) {
+            try { await navigator.share({ title: 'kerygma 말씀 나눔', text }); }
+            catch (error) { if (error.name !== 'AbortError') $('angelMessage').textContent = '기기 공유창을 열지 못했습니다. SNS 버튼으로 복사 후 나눠 주세요.'; }
+          } else {
+            await copyText(text, false);
+            $('angelMessage').textContent = '이 브라우저에서는 기기 공유창이 지원되지 않아 내용을 복사했습니다. 원하는 앱에서 붙여넣어 주세요.';
+          }
+          return;
+        }
+        const urls = {
+          kakao: 'kakaotalk://', facebook: 'https://www.facebook.com/',
+          instagram: 'https://www.instagram.com/', tiktok: 'https://www.tiktok.com/upload',
+          threads: 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text)
+        };
+        // Open during the click gesture so clipboard permission cannot block the popup.
+        if (platform === 'kakao') window.location.href = urls.kakao;
+        else window.open(urls[platform], '_blank', 'noopener,noreferrer');
+        await copyText(text, false);
+        $('angelMessage').textContent = platform === 'threads'
+          ? 'Threads 작성창에서 내용을 확인하고 게시해 주세요.'
+          : '말씀을 복사했어요. 열린 앱이나 사이트에서 붙여넣어 주세요. 카카오톡은 설치된 앱이 있어야 열립니다.';
+      };
+    });
+  }
+
+  function bindMissionLanguageForm() {
+    const form = $('missionLanguageForm');
+    const input = $('missionLanguageSearch');
+    const list = $('missionLanguageOptions');
+    let matches = [];
+    let active = -1;
+    function closeSuggestions() {
+      list.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    }
+    function highlight() {
+      Array.from(list.children).forEach((option, index) => {
+        option.setAttribute('aria-selected', String(index === active));
+      });
+      if (active >= 0) input.setAttribute('aria-activedescendant', 'mission-option-' + active);
+      else input.removeAttribute('aria-activedescendant');
+    }
+    function applyLanguage(item) {
+      const exists = !!window.LANG_MAP[item[0]];
+      registerMissionLanguage(item);
+      const added = ADDITIONAL_MISSION_LANGUAGES.filter(item => window.LANG_MAP[item[0]]).map(item => item[0]);
+      writeStore(STORAGE_KEYS.addedLanguages, added);
+      if (!state.selectedForeign.includes(item[0])) state.selectedForeign.push(item[0]);
+      writeStore(STORAGE_KEYS.foreignLangs, state.selectedForeign);
+      window.BibleAPI.clearCache();
+      renderLangSelector();
+      loadAndRenderScriptureStack();
+      $('missionLanguageStatus').textContent = item[1] + (exists ? '를 선택했습니다.' : '를 추가했습니다.');
+      input.value = '';
+      closeSuggestions();
+      input.focus();
+    }
+    function suggest() {
+      const query = input.value.trim().toLowerCase();
+      matches = query ? ADDITIONAL_MISSION_LANGUAGES.filter(item => item[1].startsWith(query) || item[0].startsWith(query)) : [];
+      active = -1;
+      list.innerHTML = matches.map((item, index) => `<div role="option" id="mission-option-${index}" aria-selected="false" data-index="${index}">${esc(item[1])}<small>${esc(item[0])}${window.LANG_MAP[item[0]] ? ' · 추가됨' : ''}</small></div>`).join('');
+      list.hidden = matches.length === 0;
+      input.setAttribute('aria-expanded', String(matches.length > 0));
+      input.removeAttribute('aria-activedescendant');
+      if (query && !matches.length) $('missionLanguageStatus').textContent = '일치하는 언어가 없습니다.';
+      else $('missionLanguageStatus').textContent = '';
+    }
+    input.oninput = suggest;
+    input.onfocus = suggest;
+    input.onblur = closeSuggestions;
+    list.onmousedown = event => event.preventDefault();
+    list.onclick = event => {
+      const option = event.target.closest('[data-index]');
+      if (option) applyLanguage(matches[Number(option.dataset.index)]);
+    };
+    input.onkeydown = event => {
+      if (event.key === 'Escape') { closeSuggestions(); return; }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!matches.length) return;
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        active = (active + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length;
+        highlight();
+        list.children[active].scrollIntoView({ block: 'nearest' });
+      }
+    };
+    $('btnAddMissionLanguage').onclick = () => {
+      form.hidden = !form.hidden;
+      $('btnAddMissionLanguage').setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) input.focus();
+      else closeSuggestions();
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (!list.hidden && matches.length) applyLanguage(matches[active >= 0 ? active : 0]);
+    };
+  }
+
   // Event Binding
   function bindEvents() {
     const versionSelect = $('bibleVersionSelect');
@@ -1845,8 +2014,22 @@
 
   // Initialization
   function init() {
+    const savedPassage = readStore(STORAGE_KEYS.lastPassage, null);
+    if (savedPassage && window.BOOK_MAP[savedPassage.bookId]) {
+      const book = window.BOOK_MAP[savedPassage.bookId];
+      if (Number.isInteger(savedPassage.chapter) && savedPassage.chapter >= 1 && savedPassage.chapter <= book.chapters
+          && Number.isInteger(savedPassage.verse) && savedPassage.verse >= 1) {
+        state.bookId = book.id;
+        state.chapter = savedPassage.chapter;
+        state.verse = savedPassage.verse;
+        state.endVerse = Number.isInteger(savedPassage.endVerse) && savedPassage.endVerse >= state.verse ? savedPassage.endVerse : null;
+        state.view = ['verse', 'chapter', 'book', 'canon'].includes(savedPassage.view) ? savedPassage.view : 'verse';
+      }
+    }
     renderKakaoPresets();
     bindEvents();
+    bindAngel();
+    bindMissionLanguageForm();
     updateHistoryCountBadge();
     detectBackend();
 

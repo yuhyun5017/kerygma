@@ -8,7 +8,7 @@
 
 (function() {
   const CACHE_PREFIX = 'ck_ch_v1_';
-  const CATALOG_CACHE_KEY = 'ck_catalog_v1';
+  const CATALOG_CACHE_KEY = 'ck_catalog_v2';
   const CATALOG_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
   let bollsMap = null;   // langCode -> [{ short_name, full_name, dir }]
@@ -28,6 +28,13 @@
       .replace(/&#39;/g, "'")
       .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function isLanguageTextValid(code, text) {
+    if (code !== 'fa') return true;
+    const letters = Array.from(text).filter(c => /\p{L}/u.test(c));
+    const persianScript = letters.filter(c => /\p{Script=Arabic}/u.test(c));
+    return letters.length > 0 && persianScript.length / letters.length > 0.8;
   }
 
   function safeGetJson(key) {
@@ -100,6 +107,7 @@
             window.LANGUAGES.forEach(lang => {
               const hit = translations.filter(t => {
                 const sn = (t.short_name || '').toUpperCase();
+                if (lang.code === 'fa') return /^(persian|farsi)(?:\s|$|[（(])/i.test(gName.trim());
                 if (lang.bollsPreferred.includes(sn)) return true;
                 if (lang.code === 'ko' && gName.includes('korean')) return true;
                 if (lang.code === 'uz' && gName.includes('uzbek')) return true;
@@ -187,6 +195,12 @@
         : ['DHNT', 'HNT', 'HEB', 'MODHEB', 'DEL'];
     }
 
+    // Persian must come from a language-verified catalog, never guessed codes.
+    if (langCode === 'fa') return discovered.slice().sort((a, b) => {
+      const rank = item => { const i = preferred.indexOf(item.short_name.toUpperCase()); return i < 0 ? preferred.length : i; };
+      return rank(a) - rank(b);
+    }).slice(0, 4);
+
     preferred.forEach(p => names.push({ short_name: p, full_name: p }));
     discovered.forEach(d => {
       const sn = (d.short_name || '').toUpperCase();
@@ -269,7 +283,7 @@
     }
 
     // 2. LocalStorage cache
-    const cacheKey = `${CACHE_PREFIX}${langCode}_${bookId}_${chapter}`;
+    const cacheKey = `${CACHE_PREFIX}${langCode === 'fa' ? 'fa_verified_v2' : langCode}_${bookId}_${chapter}`;
     if (!forceRefresh) {
       const cached = safeGetJson(cacheKey);
       if (cached && cached.verses && Object.keys(cached.verses).length > 0) {
@@ -301,7 +315,7 @@
               const t = cleanHtml(item.text);
               if (v && t) verses[v] = t;
             });
-            if (Object.keys(verses).length > 0) {
+            if (Object.keys(verses).length > 0 && isLanguageTextValid(langCode, Object.values(verses).join(' '))) {
               const result = {
                 verses,
                 source: 'api',
@@ -323,7 +337,7 @@
           const url = `https://bible.helloao.org/api/${encodeURIComponent(cand.id)}/${book.code}/${chapter}.json`;
           const json = await fetchWithTimeout(url, 7500);
           const verses = parseHelloaoChapter(json);
-          if (Object.keys(verses).length > 0) {
+          if (Object.keys(verses).length > 0 && isLanguageTextValid(langCode, Object.values(verses).join(' '))) {
             const result = {
               verses,
               source: 'api',
@@ -347,7 +361,7 @@
             json.data.forEach(item => {
               if (item.verse && item.text) verses[parseInt(item.verse, 10)] = cleanHtml(item.text);
             });
-            if (Object.keys(verses).length > 0) {
+            if (Object.keys(verses).length > 0 && isLanguageTextValid(langCode, Object.values(verses).join(' '))) {
               const result = { verses, source: 'api', edition: 'KJV (wldeh/bible-api)' };
               safeSetJson(cacheKey, result);
               return result;
@@ -453,7 +467,7 @@
       settings.enableAutoTranslate !== false &&
       hintSourceText &&
       hintSourceText.text &&
-      !['he', 'el', 'ko'].includes(langCode)
+      !['he', 'el', 'ko', 'fa'].includes(langCode)
     ) {
       const mt = await translateVerseFallback(hintSourceText.text, hintSourceText.lang, langCode);
       if (mt) return mt;
