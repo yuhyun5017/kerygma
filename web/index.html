@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=meditation-reference" />
+  <link rel="stylesheet" href="css/styles.css?v=localized-references" />
 </head>
 <body>
   <div class="app-shell">
@@ -182,6 +182,8 @@
           </div>
         </section>
 
+        <h1 class="meditation-passage-ref" id="meditationPassageRef" aria-live="polite"></h1>
+
         <!-- Parallel Scripture Cards Container -->
         <section class="scripture-stack" id="scriptureStack" aria-label="다국어 성경 본문"></section>
 
@@ -189,8 +191,6 @@
         <section class="meditation-section" id="meditationSection" aria-label="6대 신학 심층 묵상">
           <div class="section-heading-row">
             <div>
-              <span class="eyebrow">초원 묵상 × 케리그마 신학 깊이</span>
-              <p class="meditation-passage-ref" id="meditationPassageRef" aria-live="polite"></p>
               <h2 class="section-title" id="meditationTitle">신학적 심층 묵상</h2>
             </div>
             <div class="meditation-actions no-print">
@@ -269,6 +269,8 @@
               <p class="passage-subtitle" id="chapterSubtitle"></p>
             </div>
             <div class="chapter-controls no-print">
+              <label for="chapterSelect">장 선택</label>
+              <select id="chapterSelect" class="field-input" aria-label="성경 장 선택"></select>
               <label class="toggle-inline">
                 <input type="checkbox" id="chkChapterMultilang" checked />
                 <span>다국어 대조 함께 보기</span>
@@ -612,6 +614,7 @@
   <script src="js/seed-data.js"></script>
   <script src="js/kakao-parser.js"></script>
   <script src="js/bible-api.js?v=persian-verified-v2"></script>
-  <script src="js/app.js?v=meditation-reference"></script>
+  <script src="js/book-references.js?v=localized-references"></script>
+  <script src="js/app.js?v=localized-references"></script>
 </body>
 </html>

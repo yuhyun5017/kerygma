@@ -2045,3 +2045,10 @@ html[data-theme="dark"] .send-whatsapp {
 .mission-language-options small { color: var(--muted); }
 
 .meditation-passage-ref { margin: 10px 0 8px; font-size: 20px; line-height: 1.5; font-weight: 700; color: var(--primary); }
+
+/* A passage reference travels with each language when read, printed or copied. */
+.scripture-reference { margin: 14px 22px 0; font-size: 18px; font-weight: 700; color: var(--primary); unicode-bidi: plaintext; }
+.scripture-reference[dir="rtl"] { text-align: right; }
+.chapter-scripture-reference { display: block; margin-bottom: 4px; unicode-bidi: plaintext; }
+.chapter-controls #chapterSelect { width: auto; min-width: 90px; }
+#meditationPassageRef { margin: 6px 0 16px; }

@@ -1,0 +1,132 @@
+{
+  "description": "Book names only. All 20 built-in languages cover the 66-book canon. Optional added languages use English names when native metadata is unavailable.",
+  "sources": {
+    "ko": [],
+    "he": [
+      "https://bible.helloao.org/api/heb_mod/books.json"
+    ],
+    "el": [
+      "https://bible.helloao.org/api/grc_bre/books.json",
+      "https://bible.helloao.org/api/GHTG/books.json",
+      "https://bolls.life/get-books/LXX/",
+      "https://bolls.life/get-books/TR/",
+      "https://bolls.life/get-books/SBLGNT/",
+      "https://bolls.life/get-books/TISCH/",
+      "https://bolls.life/get-books/TR/"
+    ],
+    "ar": [
+      "https://bible.helloao.org/api/ARBNAV/books.json"
+    ],
+    "en": [],
+    "uz": [
+      "https://bible.helloao.org/api/uzn_ibtc/books.json"
+    ],
+    "fa": [
+      "https://bible.helloao.org/api/pes_opcb/books.json"
+    ],
+    "si": [
+      "https://bible.helloao.org/api/sin_wp/books.json"
+    ],
+    "ta": [
+      "https://bible.helloao.org/api/tam_irv/books.json"
+    ],
+    "zh": [
+      "https://bible.helloao.org/api/cmn_cbs/books.json"
+    ],
+    "vi": [
+      "https://bible.helloao.org/api/vie_1934/books.json"
+    ],
+    "th": [
+      "https://bible.helloao.org/api/tha_bib/books.json"
+    ],
+    "mn": [
+      "https://www.wordproject.org/bibles/mn/index_en.htm"
+    ],
+    "tl": [
+      "https://bible.helloao.org/api/tgl_bib/books.json"
+    ],
+    "id": [
+      "https://bible.helloao.org/api/ind_ayt/books.json"
+    ],
+    "ne": [
+      "https://bible.helloao.org/api/npi_ncb/books.json"
+    ],
+    "km": [
+      "https://www.wordproject.org/bibles/khmer/index_en.htm"
+    ],
+    "my": [
+      "https://bible.helloao.org/api/mya_jvb/books.json"
+    ],
+    "ru": [
+      "https://bible.helloao.org/api/rus_fbd/books.json"
+    ],
+    "ja": [
+      "https://bible.helloao.org/api/jpn_bun/books.json",
+      "https://bolls.life/get-books/JPKJV/"
+    ],
+    "es": [
+      "https://bible.helloao.org/api/spa_bes/books.json"
+    ],
+    "fr": [
+      "https://bible.helloao.org/api/fra_jnd/books.json"
+    ],
+    "de": [
+      "https://bible.helloao.org/api/deu_elbbk/books.json"
+    ],
+    "pt": [
+      "https://bible.helloao.org/api/por_blj/books.json"
+    ],
+    "it": [
+      "https://bible.helloao.org/api/ita_dio/books.json"
+    ],
+    "hi": [
+      "https://bible.helloao.org/api/HINIRV/books.json"
+    ],
+    "bn": [
+      "https://bible.helloao.org/api/ben_irv/books.json"
+    ],
+    "ur": [
+      "https://bible.helloao.org/api/urd_gvh/books.json"
+    ],
+    "tr": [
+      "https://bible.helloao.org/api/tur_ytc/books.json"
+    ],
+    "uk": [
+      "https://bible.helloao.org/api/ukr_1996/books.json"
+    ],
+    "pl": [
+      "https://bible.helloao.org/api/pol_ubg/books.json"
+    ],
+    "sw": [
+      "https://bible.helloao.org/api/swh_bib/books.json"
+    ],
+    "am": [
+      "https://bible.helloao.org/api/amh_amh/books.json"
+    ],
+    "te": [
+      "https://bible.helloao.org/api/tel_irv/books.json"
+    ],
+    "ml": [
+      "https://bible.helloao.org/api/mal_bib/books.json"
+    ],
+    "kn": [
+      "https://bible.helloao.org/api/kan_irv/books.json"
+    ],
+    "ms": [
+      "https://bible.helloao.org/api/zlm_ksz/books.json"
+    ],
+    "lo": [
+      "https://bible.helloao.org/api/lao_bib/books.json"
+    ],
+    "ps": [],
+    "ro": [
+      "https://bible.helloao.org/api/ron_924/books.json"
+    ],
+    "nl": [
+      "https://bible.helloao.org/api/nld_/books.json"
+    ],
+    "sv": [
+      "https://bible.helloao.org/api/swe_fol/books.json"
+    ]
+  }
+}

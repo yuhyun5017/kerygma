@@ -456,6 +456,7 @@
               <button type="button" class="btn btn-ghost btn-xs" data-copy-lang="${code}" title="이 언어 본문 복사">복사</button>
             </div>
           </div>
+          <p class="scripture-reference lang-${code}" lang="${code}" dir="${lang.dir}">${esc(window.BibleReferences.format(book, state.chapter, state.verse, code))}</p>
           <div class="scripture-body lang-${code}" dir="${lang.dir}" id="sbody-${code}">
             <span class="scripture-placeholder">본문을 불러오고 있습니다...</span>
           </div>
@@ -471,6 +472,7 @@
     state.currentVerseTexts = {};
 
     renderScriptureCardSkeleton(langs);
+    bindScriptureCardButtons();
 
     // Fetch ko and en first to supply reliable source hints for optional MT fallback
     const hintSources = { ko: null, en: null };
@@ -552,9 +554,8 @@
         const code = btn.dataset.copyLang;
         const item = state.currentVerseTexts[code];
         if (!item || !item.text) { toast('복사할 본문이 없습니다.'); return; }
-        const lang = window.LANG_MAP[code];
-        const ref = window.KakaoParser.formatRef(getBook(), state.chapter, state.verse);
-        copyText(`[${ref} · ${lang.name}]\n${item.text}`);
+        const ref = window.BibleReferences.format(getBook(), state.chapter, state.verse, code);
+        copyText(`${ref}\n${item.text}`);
       };
     });
 
@@ -729,6 +730,10 @@
       <span class="badge">${state.chapter} / ${book.chapters}${unit}</span>
     `;
     $('chkChapterMultilang').checked = state.chapterMultilang;
+    $('chapterSelect').innerHTML = Array.from({ length: book.chapters }, (_, i) =>
+      `<option value="${i + 1}" ${i + 1 === state.chapter ? 'selected' : ''}>${i + 1}${unit}</option>`
+    ).join('');
+    $('chapterSelect').onchange = e => navigateTo(book.id, Number(e.target.value), 1, 'chapter');
 
     const sumKey = `${book.id}:${state.chapter}`;
     $('chapterSummaryBox').textContent = window.SEED_CHAPTER_SUMMARIES[sumKey]
@@ -766,47 +771,53 @@
       ? getActiveLanguageList(book).filter(c => c !== 'ko')
       : [];
     const langChapters = {};
-    if (activeLangs.length) {
-      await Promise.all(activeLangs.map(async code => {
-        langChapters[code] = await window.BibleAPI.fetchChapter(book.id, state.chapter, code, {
-          enableLiveApi: state.settings.enableLiveApi
-        });
-      }));
-    }
-    if (`${state.bookId}:${state.chapter}:${state.chapterMultilang}` !== snapshot) return;
+    function paintChapter() {
+      container.innerHTML = verseNums.map(vNum => {
+        const isActive = vNum === state.verse;
+        const koText = koChapter.verses[vNum] || '';
+        const extraLines = activeLangs.map(code => {
+          const lang = window.LANG_MAP[code];
+          const chObj = langChapters[code];
+          const seedTxt = window.SEED_VERSES[`${book.id}:${state.chapter}:${vNum}`] && window.SEED_VERSES[`${book.id}:${state.chapter}:${vNum}`][code];
+          const txt = (chObj && chObj.verses && chObj.verses[vNum]) || seedTxt || '';
+          if (!txt) return '';
+          return `
+            <div class="cv-lang-line">
+              <span class="cv-lang-tag">${lang.flag ? lang.flag + ' ' : ''}${esc(lang.name)}</span>
+              <span class="cv-lang-text lang-${code}" lang="${code}" dir="${lang.dir}"><strong class="chapter-scripture-reference">${esc(window.BibleReferences.format(book, state.chapter, vNum, code))}</strong>${esc(txt)}</span>
+            </div>`;
+        }).join('');
 
-    container.innerHTML = verseNums.map(vNum => {
-      const isActive = vNum === state.verse;
-      const koText = koChapter.verses[vNum] || '';
-      const extraLines = activeLangs.map(code => {
-        const lang = window.LANG_MAP[code];
-        const chObj = langChapters[code];
-        const seedTxt = window.SEED_VERSES[`${book.id}:${state.chapter}:${vNum}`] && window.SEED_VERSES[`${book.id}:${state.chapter}:${vNum}`][code];
-        const txt = (chObj && chObj.verses && chObj.verses[vNum]) || seedTxt || '';
-        if (!txt) return '';
         return `
-          <div class="cv-lang-line">
-            <span class="cv-lang-tag">${lang.flag ? lang.flag + ' ' : ''}${esc(lang.name)}</span>
-            <span class="cv-lang-text lang-${code}" dir="${lang.dir}">${esc(txt)}</span>
-          </div>`;
+          <article class="chapter-verse-row ${isActive ? 'is-active' : ''}" id="cv-${vNum}">
+            <div class="cv-head">
+              <span class="cv-num">${state.chapter}:${vNum} ${isActive ? '<span class="badge badge-primary">선택 절</span>' : ''}</span>
+              <button type="button" class="btn btn-ghost btn-xs no-print" data-open-verse="${vNum}">이 절 심층 묵상 →</button>
+            </div>
+            <p class="cv-ko">${esc(koText)}</p>
+            ${extraLines ? `<div class="cv-multilang">${extraLines}</div>` : ''}
+          </article>`;
       }).join('');
 
-      return `
-        <article class="chapter-verse-row ${isActive ? 'is-active' : ''}" id="cv-${vNum}">
-          <div class="cv-head">
-            <span class="cv-num">${state.chapter}:${vNum} ${isActive ? '<span class="badge badge-primary">선택 절</span>' : ''}</span>
-            <button type="button" class="btn btn-ghost btn-xs no-print" data-open-verse="${vNum}">이 절 심층 묵상 →</button>
-          </div>
-          <p class="cv-ko">${esc(koText)}</p>
-          ${extraLines ? `<div class="cv-multilang">${extraLines}</div>` : ''}
-        </article>`;
-    }).join('');
+      container.querySelectorAll('[data-open-verse]').forEach(btn => {
+        btn.onclick = () => {
+          navigateTo(book.id, state.chapter, parseInt(btn.dataset.openVerse, 10), 'verse');
+        };
+      });
 
-    container.querySelectorAll('[data-open-verse]').forEach(btn => {
-      btn.onclick = () => {
-        navigateTo(book.id, state.chapter, parseInt(btn.dataset.openVerse, 10), 'verse');
-      };
-    });
+    }
+    paintChapter();
+    if (activeLangs.length) {
+      await Promise.all(activeLangs.map(async code => {
+        const result = await window.BibleAPI.fetchChapter(book.id, state.chapter, code, {
+          enableLiveApi: state.settings.enableLiveApi
+        });
+        if (state.view !== 'chapter' || `${state.bookId}:${state.chapter}:${state.chapterMultilang}` !== snapshot) return;
+        langChapters[code] = result;
+        paintChapter();
+      }));
+    }
+    if (state.view !== 'chapter' || `${state.bookId}:${state.chapter}:${state.chapterMultilang}` !== snapshot) return;
 
     // Scroll lightly to the highlighted verse
     const targetRow = $(`cv-${state.verse}`);
@@ -980,7 +991,7 @@
     container.querySelectorAll('[data-pick-book]').forEach(btn => {
       btn.onclick = () => {
         const id = parseInt(btn.dataset.pickBook, 10);
-        navigateTo(id, 1, 1, 'book');
+        navigateTo(id, 1, 1, 'chapter');
       };
     });
   }
@@ -1073,6 +1084,7 @@
       const item = state.currentVerseTexts[code];
       const tag = item && item.source === 'mt' ? ' [자동번역-검수필요]' : '';
       lines.push(`${idx + 1}. ${lang.name}${tag}`);
+      lines.push(window.BibleReferences.format(book, state.chapter, state.verse, code));
       lines.push(item && item.text ? item.text : '(본문 미확보)');
       lines.push('');
     });
@@ -1125,6 +1137,7 @@
       const align = lang.dir === 'rtl' ? 'right' : 'left';
       return `<div style="border:1px solid #ddd;border-left:4px solid ${lang.group === 'core' ? '#2B6A4F' : '#B07D35'};border-radius:10px;padding:12px 16px;margin-bottom:10px;">
         <div style="font-size:12px;color:#555;margin-bottom:4px;"><strong>${idx + 1}. ${esc(lang.name)}</strong> ${item && item.source === 'mt' ? '<em>(자동번역·검수 필요)</em>' : ''}</div>
+        <div dir="${dir}" lang="${code}" style="font-weight:700;">${esc(window.BibleReferences.format(book, state.chapter, state.verse, code))}</div>
         <div dir="${dir}" style="font-size:17px;line-height:1.9;text-align:${align};">${esc(item && item.text ? item.text : '(본문 미확보)')}</div>
       </div>`;
     }).join('');
@@ -1202,6 +1215,7 @@
           const item = state.currentVerseTexts[code];
           const tag = item && item.source === 'mt' ? ' (자동번역)' : '';
           lines.push(`${lang.flag ? lang.flag + ' ' : ''}${lang.name}${tag}`);
+          lines.push(window.BibleReferences.format(book, state.chapter, state.verse, code));
           lines.push(item && item.text ? item.text : '(본문 미확보)');
           lines.push('');
         });
@@ -1237,6 +1251,7 @@
       const prefix = lang.flag ? `${lang.flag} ` : `${idx + 1}. `;
       const tag = item.source === 'mt' ? ' [자동번역]' : '';
       lines.push(`${prefix}${lang.name}${tag}`);
+      lines.push(window.BibleReferences.format(book, state.chapter, state.verse, code));
       lines.push(item.text);
       lines.push('');
     });
