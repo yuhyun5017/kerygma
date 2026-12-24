@@ -65,24 +65,36 @@
     <!-- Breadcrumb & 4-Level Scope Expansion Bar -->
     <nav class="scope-nav no-print" aria-label="성경 범위 확장 탐색">
       <div class="scope-nav-inner">
-        <div class="breadcrumb" id="breadcrumbNav"></div>
+        <div class="bible-selection">
+          <label for="bibleVersionSelect">성경선택</label>
+          <select id="bibleVersionSelect" class="field-input" aria-label="성경 역본 선택">
+            <option value="NKRV">개역개정</option>
+            <option value="RNKSV">새번역</option>
+            <option value="KLB">현대인의 성경</option>
+            <option value="NIV">NIV</option>
+            <option value="KJV">KJV</option>
+            <option value="WEB">WEB</option>
+          </select>
+          <span id="bibleVersionStatus" class="muted small" role="status"></span>
+        </div>
+        <div class="breadcrumb" id="breadcrumbNav" hidden style="display:none;"></div>
 
         <div class="scope-tabs" role="tablist" aria-label="보기 단위 선택">
-          <button class="scope-tab" role="tab" data-view="verse" id="tabVerse" aria-selected="true">
+          <button class="scope-tab" role="tab" data-view="verse" id="tabVerse" hidden style="display:none;" aria-selected="true">
             <span class="tab-icon">✦</span>
             <span>절 심층 묵상</span>
           </button>
-          <button class="scope-tab" role="tab" data-view="chapter" id="tabChapter" aria-selected="false">
+          <button class="scope-tab" role="tab" data-view="chapter" id="tabChapter" hidden style="display:none;" aria-selected="false">
             <span class="tab-icon">▤</span>
             <span id="tabChapterLabel">장 전체</span>
           </button>
-          <button class="scope-tab" role="tab" data-view="book" id="tabBook" aria-selected="false">
+          <button class="scope-tab" role="tab" data-view="book" id="tabBook" hidden style="display:none;" aria-selected="false">
             <span class="tab-icon">◫</span>
             <span id="tabBookLabel">권 전체</span>
           </button>
           <button class="scope-tab" role="tab" data-view="canon" id="tabCanon" aria-selected="false">
             <span class="tab-icon">◈</span>
-            <span>신·구약 66권</span>
+            <span>66권 성경</span>
           </button>
         </div>
       </div>
@@ -103,7 +115,7 @@
       <!-- VIEW 1: Verse Deep Meditation -->
       <section id="viewVerse" class="view-section active" aria-label="절 심층 묵상">
         <!-- Hero Passage Card -->
-        <div class="passage-hero card">
+        <div class="passage-hero card" hidden style="display: none;">
           <div class="passage-hero-top">
             <div class="passage-badges" id="passageBadges"></div>
             <div class="passage-nav-arrows no-print">
@@ -141,35 +153,12 @@
 
         <!-- Language Ordering & Foreign Resident Language Selector -->
         <section class="lang-control card no-print" aria-label="언어 정렬 및 외국인 언어 선택">
-          <div class="lang-control-header">
-            <div>
-              <h2 class="section-mini-title">
-                다국어 성경 본문 출력 설정
-                <span class="order-pill" id="orderRuleBadge">신약 순서: 개역개정 → 헬라어 → 히브리어 → 아랍어 → 영어</span>
-              </h2>
-              <p class="section-mini-desc">
-                구약·신약에 따라 기본 5개 언어 순서가 자동 정렬되며, 한국 거주 외국인 언어를 자유롭게 선택해 함께 출력할 수 있습니다.
-              </p>
-            </div>
-            <div class="lang-control-actions">
-              <button class="btn btn-outline btn-xs" id="btnSelectRequiredForeign" type="button">필수 3개국어(우즈벡·이란·스리랑카)</button>
-              <button class="btn btn-ghost btn-xs" id="btnClearForeign" type="button">외국어 해제</button>
-              <button class="btn btn-ghost btn-xs" id="btnRefreshApi" type="button" title="온라인 API에서 최신 본문 다시 불러오기">↻ 본문 새로고침</button>
-            </div>
-          </div>
-
           <div class="lang-selector-group">
-            <div class="lang-group-label">핵심 5개 언어 <span class="muted">(구약/신약 자동 순서)</span></div>
+            <div class="lang-group-label">언어 선택</div>
             <div class="chip-row" id="coreLangChips"></div>
           </div>
-
           <div class="lang-selector-group">
-            <div class="lang-group-label">필수 포함 외국인 언어 <span class="required-tag">필수</span></div>
-            <div class="chip-row" id="requiredForeignChips"></div>
-          </div>
-
-          <div class="lang-selector-group">
-            <div class="lang-group-label">추가 한국 거주 외국인 언어 <span class="muted">(다문화 선교·이웃 나눔용)</span></div>
+            <div class="lang-group-label">선교 언어</div>
             <div class="chip-row" id="extraForeignChips"></div>
           </div>
         </section>
@@ -572,6 +561,6 @@
   <script src="js/seed-data.js"></script>
   <script src="js/kakao-parser.js"></script>
   <script src="js/bible-api.js?v=nkrv-local"></script>
-  <script src="js/app.js?v=top-shortcuts"></script>
+  <script src="js/app.js?v=mission-languages"></script>
 </body>
 </html>

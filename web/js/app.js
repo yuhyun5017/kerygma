@@ -75,7 +75,7 @@
 
   function getActiveLanguageList(book) {
     const orderedCore = getOrderedCoreLangs(book);
-    const foreign = state.selectedForeign.filter(c => window.LANG_MAP[c]);
+    const foreign = [...new Set(state.selectedForeign)].filter(c => window.LANG_MAP[c] && window.LANG_MAP[c].group !== 'core');
     return [...orderedCore, ...foreign];
   }
 
@@ -333,66 +333,36 @@
   // Rendering: Language Selector Chips
   function renderLangSelector() {
     const book = getBook();
-    const order = window.getCoreOrder(book.testament);
-    const orderNames = order.map(c => window.LANG_MAP[c].name).join(' → ');
-    $('orderRuleBadge').textContent = `${book.testament === 'OT' ? '구약' : '신약'} 자동 순서: ${orderNames}`;
-
-    // Core 5 in exact OT/NT order
-    $('coreLangChips').innerHTML = order.map((code, idx) => {
+    const core = window.getCoreOrder(book.testament);
+    const active = getActiveLanguageList(book);
+    const choices = [...core, ...active.filter(code => !core.includes(code))];
+    $('coreLangChips').innerHTML = choices.map(code => {
       const lang = window.LANG_MAP[code];
-      const selected = state.selectedCore.includes(code);
-      return `<button type="button" class="lang-chip ${selected ? 'selected' : ''}" data-core="${code}">
-        <span class="order-num">${idx + 1}</span>
-        <span>${esc(lang.name)}</span>
-      </button>`;
+      const index = active.indexOf(code);
+      return `<button type="button" class="lang-chip ${index >= 0 ? 'selected' : ''}" data-language="${code}" aria-pressed="${index >= 0}">
+        ${index >= 0 ? `<span class="order-num">${index + 1}</span>` : ''}
+        <span>${esc(lang.name)}</span></button>`;
     }).join('');
-
-    // Required foreign languages (우즈벡, 이란/페르시아, 스리랑카/싱할라)
-    const reqList = window.LANGUAGES.filter(l => l.group === 'required_foreign');
-    $('requiredForeignChips').innerHTML = reqList.map(lang => {
+    $('extraForeignChips').innerHTML = window.LANGUAGES.filter(lang => lang.group !== 'core').map(lang => {
       const selected = state.selectedForeign.includes(lang.code);
-      return `<button type="button" class="lang-chip required-foreign ${selected ? 'selected' : ''}" data-foreign="${lang.code}">
-        <span>${lang.flag || ''} ${esc(lang.name)}</span>
-        <span class="small" style="opacity:.82">(${esc(lang.nativeName)})</span>
-      </button>`;
+      return `<button type="button" class="lang-chip ${selected ? 'selected' : ''}" data-language="${lang.code}" aria-pressed="${selected}">
+        <span>${lang.flag || ''} ${esc(lang.name)}</span></button>`;
     }).join('');
-
-    // Extra foreign languages
-    const extraList = window.LANGUAGES.filter(l => l.group === 'extra_foreign');
-    $('extraForeignChips').innerHTML = extraList.map(lang => {
-      const selected = state.selectedForeign.includes(lang.code);
-      return `<button type="button" class="lang-chip ${selected ? 'selected' : ''}" data-foreign="${lang.code}">
-        <span>${lang.flag || ''} ${esc(lang.name)}</span>
-      </button>`;
-    }).join('');
-
-    document.querySelectorAll('[data-core]').forEach(btn => {
-      btn.onclick = () => {
-        const code = btn.dataset.core;
-        if (state.selectedCore.includes(code)) {
-          if (state.selectedCore.length === 1) {
-            toast('최소 1개 이상의 핵심 언어는 선택되어 있어야 합니다.');
+    document.querySelectorAll('[data-language]').forEach(button => {
+      button.onclick = () => {
+        const code = button.dataset.language;
+        const isCore = core.includes(code);
+        const key = isCore ? 'selectedCore' : 'selectedForeign';
+        if (state[key].includes(code)) {
+          if (isCore && state.selectedCore.length === 1) {
+            toast('기본 언어는 하나 이상 선택해 주세요.');
             return;
           }
-          state.selectedCore = state.selectedCore.filter(c => c !== code);
+          state[key] = state[key].filter(item => item !== code);
         } else {
-          state.selectedCore.push(code);
+          state[key].push(code);
         }
-        writeStore(STORAGE_KEYS.coreLangs, state.selectedCore);
-        renderLangSelector();
-        loadAndRenderScriptureStack();
-      };
-    });
-
-    document.querySelectorAll('[data-foreign]').forEach(btn => {
-      btn.onclick = () => {
-        const code = btn.dataset.foreign;
-        if (state.selectedForeign.includes(code)) {
-          state.selectedForeign = state.selectedForeign.filter(c => c !== code);
-        } else {
-          state.selectedForeign.push(code);
-        }
-        writeStore(STORAGE_KEYS.foreignLangs, state.selectedForeign);
+        writeStore(isCore ? STORAGE_KEYS.coreLangs : STORAGE_KEYS.foreignLangs, state[key]);
         renderLangSelector();
         loadAndRenderScriptureStack();
       };
@@ -1170,7 +1140,7 @@
     const shareUrl = buildShareUrl();
     const greetLine = (greeting || '').trim();
     const orderedCore = getOrderedCoreLangs(book);
-    const foreign = state.selectedForeign.filter(c => window.LANG_MAP[c]);
+    const foreign = [...new Set(state.selectedForeign)].filter(c => window.LANG_MAP[c] && window.LANG_MAP[c].group !== 'core');
     const med = state.currentMeditation;
 
     if (mode === 'link') {
@@ -1521,6 +1491,13 @@
 
   // Event Binding
   function bindEvents() {
+    $('bibleVersionSelect').onchange = event => {
+      const select = event.target;
+      $('bibleVersionStatus').textContent = select.value === 'NKRV'
+        ? '개역개정 본문 연결됨'
+        : select.options[select.selectedIndex].text + ' 본문 연결 준비 중 · 현재 본문은 개역개정입니다.';
+    };
+
     $('btnBibleLex').onclick = async () => {
       const button = $('btnBibleLex');
       button.disabled = true;
@@ -1597,25 +1574,6 @@
       renderChapterView();
     };
     $('btnChapterPrint').onclick = () => window.print();
-
-    // Language quick actions
-    $('btnSelectRequiredForeign').onclick = () => {
-      state.selectedForeign = ['uz', 'fa', 'si'];
-      writeStore(STORAGE_KEYS.foreignLangs, state.selectedForeign);
-      renderLangSelector();
-      loadAndRenderScriptureStack();
-      toast('필수 3개국어(우즈벡어·페르시아어·스리랑카어)를 선택했습니다.');
-    };
-    $('btnClearForeign').onclick = () => {
-      state.selectedForeign = [];
-      writeStore(STORAGE_KEYS.foreignLangs, state.selectedForeign);
-      renderLangSelector();
-      loadAndRenderScriptureStack();
-    };
-    $('btnRefreshApi').onclick = () => {
-      loadAndRenderScriptureStack(true);
-      toast('공개 성경 API에서 최신 본문을 다시 확인합니다.');
-    };
 
     // Note autosave
     let noteTimer = null;

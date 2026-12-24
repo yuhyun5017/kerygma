@@ -1962,3 +1962,10 @@ html[data-theme="dark"] .send-whatsapp {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Bible version selector in passage navigation */
+.bible-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bible-selection label { white-space: nowrap; font-weight: 600; }
+.bible-selection select { width: 155px; min-height: 40px; cursor: pointer; }
+.bible-selection [role="status"]:empty { display: none; }
