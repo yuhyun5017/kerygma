@@ -723,7 +723,7 @@
         <div class="card">
           <p class="scripture-placeholder">
             현재 오프라인 상태이거나 ${title}의 개역개정 본문을 불러오지 못했습니다.<br />
-            (내장 전체 장: 마태복음 1장, 시편 23편 / 인터넷 연결 시 신·구약 66권 전체 장 자동 연동)
+            (이 컴퓨터의 개역개정 본문 폴더와 로컬 서버 실행 상태를 확인해 주세요.)
           </p>
           <button type="button" class="btn btn-primary-soft btn-sm mt-2" id="btnRetryChapter">↻ 다시 불러오기</button>
         </div>`;
@@ -1491,11 +1491,28 @@
 
   // Event Binding
   function bindEvents() {
-    $('bibleVersionSelect').onchange = event => {
-      const select = event.target;
-      $('bibleVersionStatus').textContent = select.value === 'NKRV'
-        ? '개역개정 본문 연결됨'
-        : select.options[select.selectedIndex].text + ' 본문 연결 준비 중 · 현재 본문은 개역개정입니다.';
+    const versionSelect = $('bibleVersionSelect');
+    const versionStatus = $('bibleVersionStatus');
+    async function checkLocalBible() {
+      versionStatus.textContent = '개역개정 본문 연결 확인 중…';
+      const data = await window.BibleAPI.fetchChapter(state.bookId, state.chapter, 'ko');
+      if (versionSelect.value !== 'NKRV') return;
+      versionStatus.textContent = data.source === 'api'
+        ? '개역개정 · Logos API 연결됨'
+        : data.source === 'local'
+          ? '개역개정 · 로컬 본문 사용 중 (API 연결 대기)'
+          : '개역개정 · 본문 연결을 확인해 주세요';
+    }
+    versionSelect.value = 'NKRV';
+    checkLocalBible();
+    versionSelect.onchange = async () => {
+      if (versionSelect.value === 'NKRV') {
+        await checkLocalBible();
+        renderAll();
+      } else {
+        versionStatus.textContent = versionSelect.options[versionSelect.selectedIndex].text
+          + ' 본문 연결 준비 중 · 현재 본문은 개역개정입니다.';
+      }
     };
 
     $('btnBibleLex').onclick = async () => {

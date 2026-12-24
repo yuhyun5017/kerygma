@@ -1967,5 +1967,16 @@ html[data-theme="dark"] .send-whatsapp {
 /* Bible version selector in passage navigation */
 .bible-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .bible-selection label { white-space: nowrap; font-weight: 600; }
-.bible-selection select { width: 155px; min-height: 40px; cursor: pointer; }
+.bible-selection select {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: 34px;
+  padding: 4px 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.bible-selection select option { font-size: 14px; padding: 2px 6px; }
 .bible-selection [role="status"]:empty { display: none; }

@@ -253,7 +253,7 @@
 
     if (langCode === 'ko') {
       try {
-        return await fetchWithTimeout(`/api/bible/local-korean/${bookId}/${chapter}`, 8000);
+        return await fetchWithTimeout(`/api/bible/korean/${bookId}/${chapter}`, 8000);
       } catch {
         return { verses: {}, source: 'missing', edition: '개역개정 (본문 연결 확인 필요)' };
       }
