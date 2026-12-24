@@ -19,6 +19,7 @@
   function cleanHtml(str) {
     if (!str) return '';
     return String(str)
+      .replace(/<(s|strong)\b[^>]*>\s*[GH]?\d+\s*<\/\1>/gi, '')
       .replace(/<br\s*\/?>/gi, ' ')
       .replace(/<sup[^>]*>.*?<\/sup>/gi, '')
       .replace(/<[^>]+>/g, '')
@@ -260,7 +261,19 @@
    * Fetch a whole chapter in a specific language.
    * Returns { verses: { [num]: text }, source: 'seed'|'api'|'cache'|'missing', edition: string }
    */
+  function cleanEnglishText(text) {
+    return cleanHtml(text).replace(/([A-Za-z])(?:[GH]?\d+)(?=[^A-Za-z0-9]|$)/g, '$1');
+  }
+
   async function fetchChapter(bookId, chapter, langCode, options = {}) {
+    const result = await fetchChapterRaw(bookId, chapter, langCode, options);
+    if (langCode !== 'en' || !result.verses) return result;
+    return { ...result, verses: Object.fromEntries(
+      Object.entries(result.verses).map(([verse, text]) => [verse, cleanEnglishText(text)])
+    ) };
+  }
+
+  async function fetchChapterRaw(bookId, chapter, langCode, options = {}) {
     const book = window.BOOK_MAP[bookId];
     if (!book) return { verses: {}, source: 'missing', edition: '' };
     const { forceRefresh = false, enableLiveApi = true } = options;
@@ -436,7 +449,8 @@
     const book = window.BOOK_MAP[bookId];
     const lang = window.LANG_MAP[langCode];
     const seedKey = `${bookId}:${chapter}:${verse}`;
-    const seedText = window.SEED_VERSES[seedKey] && window.SEED_VERSES[seedKey][langCode];
+    const rawSeedText = window.SEED_VERSES[seedKey] && window.SEED_VERSES[seedKey][langCode];
+    const seedText = rawSeedText && langCode === 'en' ? cleanEnglishText(rawSeedText) : rawSeedText;
     const defaultEdition = book.testament === 'OT' ? lang.editionOT : lang.editionNT;
 
     // Prefer seed immediately unless forceRefresh is explicitly requested
