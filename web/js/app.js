@@ -1521,6 +1521,19 @@
 
   // Event Binding
   function bindEvents() {
+    $('btnBibleLex').onclick = async () => {
+      const button = $('btnBibleLex');
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/local/open-biblelex', { method: 'POST' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || '바이블렉스를 열지 못했습니다.');
+        toast('바이블렉스 실행을 요청했습니다.');
+      } catch (error) {
+        toast(error.message || '이 컴퓨터의 로컬 서버에서 실행해 주세요.', 4500);
+      } finally { button.disabled = false; }
+    };
+
     $('btnHomeBrand').onclick = () => navigateTo(40, 1, 1, 'verse');
     $('btnOpenPrint').onclick = () => openModal('modalPrint', 'print');
     $('btnOpenSettings').onclick = () => openModal('modalSettings');
@@ -1680,7 +1693,7 @@
         renderCanonView();
       };
     });
-    $('canonSearchInput').oninput = e => {
+    if ($('canonSearchInput')) $('canonSearchInput').oninput = e => {
       state.canonSearch = e.target.value;
       renderCanonView();
     };

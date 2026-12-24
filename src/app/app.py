@@ -7,7 +7,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -121,3 +121,26 @@ def local_korean_chapter(book_id: int, chapter: int):
     if verses is None:
         raise HTTPException(status_code=404, detail="해당 장이 없습니다.")
     return {"verses": verses, "source": "local", "edition": "개역개정 (사용자 제공 본문)"}
+
+
+@app.post("/api/local/open-biblelex", tags=["local"])
+def open_biblelex(request: Request):
+    origin = request.headers.get("origin", "")
+    hostname = request.url.hostname
+    if (
+        os.name != "nt"
+        or not request.client
+        or request.client.host not in {"127.0.0.1", "::1"}
+        or hostname not in {"127.0.0.1", "localhost", "::1"}
+        or origin != str(request.base_url).rstrip("/")
+        or request.headers.get("sec-fetch-site") not in {None, "same-origin"}
+    ):
+        raise HTTPException(status_code=403, detail="바이블렉스는 이 컴퓨터의 로컬 kerygma에서 열 수 있습니다.")
+    executable = Path("C:/브니엘성경연구소/바이블렉스 10/BLEX10.exe")
+    if not executable.is_file():
+        raise HTTPException(status_code=404, detail="설치된 바이블렉스 실행 파일을 찾을 수 없습니다.")
+    try:
+        os.startfile(str(executable))
+    except OSError:
+        raise HTTPException(status_code=503, detail="바이블렉스를 실행하지 못했습니다. 실행 권한을 확인해 주세요.") from None
+    return {"ok": True}

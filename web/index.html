@@ -31,6 +31,8 @@
         </button>
 
         <div class="topbar-actions">
+          <a class="btn btn-primary-soft" href="https://kerygma.kr/" target="_blank" rel="noopener noreferrer">케리그마 신학연구원 ↗</a>
+          <button class="btn btn-primary-soft" id="btnBibleLex" type="button">바이블렉스 열기</button>
 
 
 
@@ -306,25 +308,6 @@
 
       <!-- VIEW 4: Full Canon (OT 39 + NT 27 = 66 Books) -->
       <section id="viewCanon" class="view-section" aria-label="신구약 성경 66권 전체" hidden>
-        <div class="card canon-header-card">
-          <div class="passage-title-row">
-            <div>
-              <span class="eyebrow">구약 39권 · 신약 27권 (총 66권)</span>
-              <h1 class="passage-title">신·구약 성경 전체 탐색</h1>
-              <p class="passage-subtitle">어느 책이든 선택하면 구약/신약 원어 순서가 자동 적용되며 권 → 장 → 절로 확장됩니다.</p>
-            </div>
-            <div class="canon-search-wrap no-print">
-              <input type="search" id="canonSearchInput" class="canon-search" placeholder="성경 권 이름 검색 (예: 마태, 창세기, 시편, 로마서)" />
-            </div>
-          </div>
-
-          <div class="canon-filter-row no-print">
-            <button class="filter-chip active" data-testament="all" type="button">전체 66권</button>
-            <button class="filter-chip" data-testament="OT" type="button">구약 39권 (한→히→헬→아→영)</button>
-            <button class="filter-chip" data-testament="NT" type="button">신약 27권 (한→헬→히→아→영)</button>
-          </div>
-        </div>
-
         <div id="canonGridContainer"></div>
       </section>
     </main>
@@ -589,6 +572,6 @@
   <script src="js/seed-data.js"></script>
   <script src="js/kakao-parser.js"></script>
   <script src="js/bible-api.js?v=nkrv-local"></script>
-  <script src="js/app.js?v=nkrv-local"></script>
+  <script src="js/app.js?v=top-shortcuts"></script>
 </body>
 </html>
