@@ -2159,3 +2159,61 @@ html[data-theme="dark"] .send-whatsapp {
 @media(prefers-reduced-motion:reduce) { .mission-fallback-wave { animation: none; width: 220px; opacity: .4; } }
 
 .mission-earth-orb .mission-earth-photo { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.27); }
+
+/* Keep the space backdrop inside the globe; surrounding controls follow the page. */
+.earth-launch-panel.card { background: transparent; border: 0; box-shadow: none; color: var(--ink); }
+.mission-map-heading .earth-launch-kicker { color: var(--primary); }
+.mission-map-heading h2 { color: var(--ink); }
+.mission-map-heading p { color: var(--ink-secondary); }
+.mission-earth-shortcut { color: var(--primary); }
+.mission-map-footer { justify-content: flex-end; color: var(--ink-secondary); }
+.mission-map-footer button { color: var(--ink-secondary); border-color: var(--border-strong); }
+.mission-departure-settings { color: var(--ink-secondary); }
+.mission-departure-settings form { border-color: var(--border); }
+.mission-departure-settings input { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+.mission-departure-settings button { color: var(--primary); border-color: var(--border-strong); }
+
+/* Keep departure settings and playback controls on one compact row. */
+.earth-launch-panel.card { padding-bottom: 0; }
+.mission-map-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; margin-top: 4px; }
+.mission-map-footer > .mission-departure-settings { margin: 0; min-width: 0; font-size: 11px; }
+.mission-map-footer .mission-departure-settings summary { min-height: 28px; line-height: 28px; }
+.mission-map-footer > button { height: 28px; padding: 0 10px; margin: 0; line-height: 26px; white-space: nowrap; font-size: 11px; }
+.mission-map-footer .mission-departure-settings form { margin: 4px 0 0; max-width: 380px; }
+
+/* Compact space between the heading and satellite view on every screen size. */
+.earth-launch-panel .mission-world-map { margin-top: 4px; }
+
+/* Minimal space above the mission heading and Earth shortcut. */
+.earth-launch-panel.card { padding-top: 4px; }
+
+/* Flush top spacing and a text-only playback control. */
+.earth-launch-panel.card { padding-top: 0; }
+.mission-map-footer > #missionMotionToggle { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+
+/* Balanced compact typography and matching globe/copy proportions. */
+.mission-map-heading { padding: 6px 0; align-items: center; gap: 24px; }
+.mission-heading-copy { display: grid; gap: 8px; min-width: 0; }
+.mission-map-heading .earth-launch-kicker { display: block; margin: 0; font-size: 10px; line-height: 1.2; font-weight: 500; letter-spacing: .16em; }
+.mission-map-heading h2 { margin: 0; font-size: clamp(24px, 2.5vw, 28px); line-height: 1.25; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; }
+.mission-map-heading p { margin: 0; font-size: 12px; line-height: 1.5; letter-spacing: .015em; }
+.mission-earth-shortcut { gap: 5px; font-size: 10px; line-height: 1.2; letter-spacing: .025em; }
+.mission-earth-shortcut .mission-earth-orb { width: 64px; height: 64px; }
+.earth-launch-panel .mission-world-map { margin: 0; }
+@media(max-width:600px) {
+ .mission-map-heading { gap: 16px; padding: 6px 0; }
+ .mission-heading-copy { gap: 6px; }
+ .mission-map-heading .earth-launch-kicker { font-size: 9px; letter-spacing: .12em; }
+ .mission-map-heading h2 { font-size: 22px; }
+ .mission-map-heading p { font-size: 11px; }
+ .mission-earth-shortcut { font-size: 9px; }
+ .mission-earth-shortcut .mission-earth-orb { width: 52px; height: 52px; }
+}
+
+/* Clean navigation labels; enlarge only the text to avoid layout movement. */
+.topbar-actions .topbar-text-link { border: 0; text-decoration: none; box-shadow: none; }
+.topbar-text-link > span { display: inline-block; transform-origin: center; transition: transform .18s ease; }
+.topbar-actions .topbar-text-link:hover { text-decoration: none; background: var(--primary-soft); }
+@media(hover:hover) { .topbar-text-link:not(:disabled):hover > span { transform: scale(1.05); } }
+.topbar-text-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media(prefers-reduced-motion:reduce) { .topbar-text-link > span { transition: none; } }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=earth-photo-shortcut-v5" />
+  <link rel="stylesheet" href="css/styles.css?v=topbar-clean-links-v12" />
 </head>
 <body>
   <div class="app-shell">
@@ -38,9 +38,9 @@
         </button>
 
         <div class="topbar-actions">
-          <a class="btn btn-primary-soft" href="https://kerygma.kr" target="_blank" rel="noopener noreferrer">케리그마 신학연구원 ↗</a>
-          <a class="btn btn-primary-soft" href="https://lovenuri.org" target="_blank" rel="noopener noreferrer">사랑누리 ↗</a>
-          <button class="btn btn-primary-soft" id="btnBibleLex" type="button">바이블렉스 열기</button>
+          <a class="btn btn-primary-soft topbar-text-link" href="https://kerygma.kr" target="_blank" rel="noopener noreferrer"><span>케리그마 신학연구원</span></a>
+          <a class="btn btn-primary-soft topbar-text-link" href="https://lovenuri.org" target="_blank" rel="noopener noreferrer"><span>사랑누리</span></a>
+          <button class="btn btn-primary-soft topbar-text-link" id="btnBibleLex" type="button"><span>바이블렉스 열기</span></button>
 
           <button class="btn btn-ghost" id="btnOpenPrint" type="button" title="선택 언어 및 묵상 인쇄·파일 저장">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -155,12 +155,14 @@
 
         <section class="earth-launch-panel card no-print" aria-label="세계로 퍼지는 복음과 Google Earth 바로가기">
           <div class="mission-map-heading">
-            <div><span class="earth-launch-kicker">THE LIGHT TO ALL NATIONS</span><h2>복음의 빛, 땅끝까지</h2><p>낮과 밤을 지나, 온 세상으로.</p></div>
+            <div class="mission-heading-copy"><span class="earth-launch-kicker">THE LIGHT TO ALL NATIONS</span><h2>복음의 빛, 땅끝까지</h2><p>낮과 밤을 지나, 온 세상으로.</p></div>
             <a id="missionEarthLink" class="mission-earth-shortcut" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer" aria-label="Google Earth 열기 — 지구 아이콘" title="Google Earth 열기"><span class="mission-earth-orb" aria-hidden="true"><img class="mission-earth-photo" src="css/earth-shortcut.jpg?v=apollo17" alt="" width="72" height="72" /></span><span>Google Earth ↗</span></a>
           </div>
           <div id="missionWorldMap" class="mission-world-map"></div>
-          <div class="mission-map-footer"><span class="mission-map-caption"><i aria-hidden="true"></i> 원형의 빛으로, 온 세상에 생명을</span><button id="missionMotionToggle" type="button" aria-pressed="false">Ⅱ 움직임 멈춤</button></div>
-          <details class="mission-departure-settings"><summary>구글 어스 출발지 설정</summary><form id="missionDepartureForm"><label for="missionDeparture">Google Earth에서 열 주소</label><div><input id="missionDeparture" type="text" placeholder="주소를 입력하세요" autocomplete="off"/><button class="btn btn-outline btn-xs" type="submit">저장</button></div><small>주소는 이 브라우저에 저장됩니다.</small><span id="missionDepartureStatus" role="status"></span></form></details>
+          <div class="mission-map-footer">
+            <details class="mission-departure-settings"><summary>구글 어스 출발지 설정</summary><form id="missionDepartureForm"><label for="missionDeparture">Google Earth에서 열 주소</label><div><input id="missionDeparture" type="text" placeholder="주소를 입력하세요" autocomplete="off"/><button class="btn btn-outline btn-xs" type="submit">저장</button></div><small>주소는 이 브라우저에 저장됩니다.</small><span id="missionDepartureStatus" role="status"></span></form></details>
+            <button id="missionMotionToggle" type="button" aria-pressed="false">Ⅱ 움직임 멈춤</button>
+          </div>
         </section>
 
         <!-- Language Ordering & Foreign Resident Language Selector -->
