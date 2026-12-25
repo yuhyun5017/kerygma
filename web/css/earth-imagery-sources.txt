@@ -4,3 +4,4 @@ Night: NASA/GSFC, NOAA/NGDC, DMSP/OLS.
 https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png
 https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002916/earthatnight-2048.png
 Visualization lighting and waves are artistic, not live conditions.
+Shortcut globe image: NASA Johnson Space Center / Apollo 17, https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030600/a030613/blue_marble_apollo_17_19721207_print.jpg

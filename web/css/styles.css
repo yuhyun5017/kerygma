@@ -2061,8 +2061,8 @@ html[data-theme="dark"] .send-whatsapp {
 .mission-map-heading h2 { margin: 6px 0 7px; font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.03em; color: #f8f5e8; }
 .mission-map-heading p { margin: 0; color: #b8cfcd; font-size: 13px; }
 .mission-earth-shortcut { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; text-decoration: none; color: #d9e9df; font-size: 10px; letter-spacing: .02em; gap: 2px; }
-.mission-earth-shortcut svg { width: 72px; height: 72px; transition: transform .2s; filter: drop-shadow(0 0 12px #82c9df35); }
-.mission-earth-shortcut:hover svg { transform: rotate(-8deg) scale(1.06); }
+.mission-earth-shortcut .mission-earth-orb { display: block; width: 72px; height: 72px; overflow: hidden; border-radius: 50%; box-shadow: 0 0 16px #76b9ff45, 0 0 2px #a6d8ff88; transition: transform .25s ease, box-shadow .25s ease; }
+.mission-earth-shortcut:hover .mission-earth-orb { transform: scale(1.07); box-shadow: 0 0 22px #76b9ff66, 0 0 3px #c1e6ff; }
 .mission-earth-shortcut:focus-visible { outline: 2px solid #f0d99c; border-radius: 16px; outline-offset: 4px; }
 .mission-world-map { overflow: hidden; border-radius: 14px; margin: 18px -8px 0; background: #071722; border: 1px solid #34545b66; }
 .mission-world-map svg { width: 100%; display: block; height: auto; }
@@ -2118,7 +2118,7 @@ html[data-theme="dark"] .send-whatsapp {
  .mission-map-heading h2 { font-size: 22px; }
  .mission-map-heading p { font-size: 11px; }
  .mission-map-heading .earth-launch-kicker { font-size: 8px; letter-spacing: .1em; }
- .mission-earth-shortcut svg { width: 56px; height: 56px; }
+ .mission-earth-shortcut .mission-earth-orb { width: 56px; height: 56px; }
  .mission-earth-shortcut { font-size: 8px; }
  .mission-world-map { margin: 16px -6px 0; }
  .mission-map-footer { font-size: 9px; }
@@ -2157,3 +2157,5 @@ html[data-theme="dark"] .send-whatsapp {
 @keyframes missionCircularFallback { 0% { width: 12px; opacity: 0; } 8% { opacity: .8; } 90% { opacity: .3; } 100% { width: 1000px; opacity: 0; } }
 @media(max-width:600px) { .mission-globe-canvas,.mission-globe-fallback { height: 360px; } }
 @media(prefers-reduced-motion:reduce) { .mission-fallback-wave { animation: none; width: 220px; opacity: .4; } }
+
+.mission-earth-orb .mission-earth-photo { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.27); }
