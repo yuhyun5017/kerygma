@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=localized-references" />
+  <link rel="stylesheet" href="css/styles.css?v=world-globe-waves-v4" />
 </head>
 <body>
   <div class="app-shell">
@@ -153,15 +153,14 @@
           </div>
         </div>
 
-        <section class="earth-launch-panel card no-print" aria-label="Google Earth 바로가기">
-          <svg class="earth-launch-globe" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><radialGradient id="earthOcean" cx="35%" cy="25%"><stop stop-color="#559dc0"/><stop offset="1" stop-color="#123a5e"/></radialGradient><clipPath id="earthCircle"><circle cx="60" cy="60" r="49"/></clipPath></defs>
-            <circle cx="60" cy="60" r="54" fill="#a8dfe9" opacity=".12"/>
-            <circle cx="60" cy="60" r="49" fill="url(#earthOcean)"/>
-            <g clip-path="url(#earthCircle)" fill="#8aaf85"><path d="m16 27 21-10 15 8 9 16-12 8-5 17-12-3-10-18Z"/><path d="m43 65 16 7 3 15-12 24-8-18-6-15Z"/><path d="m68 16 26 8 20 24-15 8-12-9-10 7-14-8-5-13Z"/><path d="m74 55 13 7 5 18-13 17-10-17-5-16Z"/><path d="m98 86 15 4 5 12-20-2Z"/></g>
-          </svg>
-          <div class="earth-launch-copy"><span class="earth-launch-kicker">세계를 향한 말씀</span><h2>Google Earth</h2><p>선교의 이웃과 나라를 지구에서 만나보세요.</p></div>
-          <a class="btn earth-launch-button" href="https://google.com" target="_blank" rel="noopener noreferrer">Google Earth 열기 ↗</a>
+        <section class="earth-launch-panel card no-print" aria-label="세계로 퍼지는 복음과 Google Earth 바로가기">
+          <div class="mission-map-heading">
+            <div><span class="earth-launch-kicker">THE LIGHT TO ALL NATIONS</span><h2>복음의 빛, 땅끝까지</h2><p>낮과 밤을 지나, 온 세상으로.</p></div>
+            <a id="missionEarthLink" class="mission-earth-shortcut" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer" aria-label="Google Earth 열기 — 지구 아이콘" title="Google Earth 열기"><svg viewBox="0 0 80 80" aria-hidden="true"><defs><radialGradient id="earthShortcutOcean" cx="30%" cy="25%"><stop stop-color="#7bc7df"/><stop offset="1" stop-color="#15406c"/></radialGradient><clipPath id="earthShortcutClip"><circle cx="40" cy="40" r="32"/></clipPath></defs><circle cx="40" cy="40" r="36" fill="#97d9e4" opacity=".2"/><circle cx="40" cy="40" r="32" fill="url(#earthShortcutOcean)"/><g clip-path="url(#earthShortcutClip)" fill="#b4d3a1"><path d="m13 20 14-8 11 6 2 10-12 8-6 13-8-9Z"/><path d="m29 43 10 6 1 12-9 15-6-20Z"/><path d="m47 10 18 8 11 17-12 5-7-7-10 2-7-11Z"/><path d="m48 37 11 6 3 11-10 12-8-15Z"/><path d="m63 60 13 2-1 10-13-2Z"/></g><circle cx="40" cy="40" r="32" fill="none" stroke="#c5e8e6" stroke-opacity=".4"/></svg><span>Google Earth ↗</span></a>
+          </div>
+          <div id="missionWorldMap" class="mission-world-map"></div>
+          <div class="mission-map-footer"><span class="mission-map-caption"><i aria-hidden="true"></i> 원형의 빛으로, 온 세상에 생명을</span><button id="missionMotionToggle" type="button" aria-pressed="false">Ⅱ 움직임 멈춤</button></div>
+          <details class="mission-departure-settings"><summary>구글 어스 출발지 설정</summary><form id="missionDepartureForm"><label for="missionDeparture">Google Earth에서 열 주소</label><div><input id="missionDeparture" type="text" placeholder="주소를 입력하세요" autocomplete="off"/><button class="btn btn-outline btn-xs" type="submit">저장</button></div><small>주소는 이 브라우저에 저장됩니다.</small><span id="missionDepartureStatus" role="status"></span></form></details>
         </section>
 
         <!-- Language Ordering & Foreign Resident Language Selector -->
@@ -182,10 +181,11 @@
           </div>
         </section>
 
-        <h1 class="meditation-passage-ref" id="meditationPassageRef" aria-live="polite"></h1>
-
-        <!-- Parallel Scripture Cards Container -->
-        <section class="scripture-stack" id="scriptureStack" aria-label="다국어 성경 본문"></section>
+        <div class="passage-content">
+          <h1 class="meditation-passage-ref" id="meditationPassageRef" aria-live="polite"></h1>
+          <!-- Parallel Scripture Cards Container -->
+          <section class="scripture-stack" id="scriptureStack" aria-label="다국어 성경 본문"></section>
+        </div>
 
         <!-- Deep 6-Axis Theological Meditation Section -->
         <section class="meditation-section" id="meditationSection" aria-label="6대 신학 심층 묵상">
@@ -242,7 +242,7 @@
                 id="personalNoteInput"
                 class="note-textarea"
                 rows="6"
-                placeholder="오늘 김재진 교수님을 통해 주신 말씀과, 묵상 중 하나님께서 나에게 깨닫게 하신 뜻·실천할 내용을 기록해 보세요..."
+                placeholder="말씀과, 묵상 중 하나님께서 나에게 깨닫게 하신 뜻·실천할 내용을 기록해 보세요..."
               ></textarea>
               <div class="note-footer">
                 <button class="btn btn-primary btn-sm" id="btnSaveNote" type="button">묵상 완료 & 저장</button>
@@ -614,6 +614,7 @@
   <script src="js/seed-data.js"></script>
   <script src="js/kakao-parser.js"></script>
   <script src="js/bible-api.js?v=english-clean-text"></script>
+  <script src="js/mission-map.js?v=world-globe-waves-v4"></script>
   <script src="js/book-references.js?v=localized-references"></script>
   <script src="js/app.js?v=localized-references"></script>
 </body>

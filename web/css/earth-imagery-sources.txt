@@ -1,0 +1,6 @@
+Earth imagery credits
+Day: NASA/GSFC, Reto Stockli, Blue Marble.
+Night: NASA/GSFC, NOAA/NGDC, DMSP/OLS.
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002916/earthatnight-2048.png
+Visualization lighting and waves are artistic, not live conditions.
