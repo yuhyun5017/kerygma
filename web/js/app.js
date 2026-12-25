@@ -1712,7 +1712,7 @@
       } finally { button.disabled = false; }
     };
 
-    $('btnHomeBrand').onclick = () => navigateTo(40, 1, 1, 'verse');
+    $('btnHomeBrand').onclick = () => switchView('verse');
     $('btnOpenPrint').onclick = () => openModal('modalPrint', 'print');
     $('btnOpenSettings').onclick = () => openModal('modalSettings');
 

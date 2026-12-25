@@ -2211,9 +2211,12 @@ html[data-theme="dark"] .send-whatsapp {
 }
 
 /* Clean navigation labels; enlarge only the text to avoid layout movement. */
-.topbar-actions .topbar-text-link { border: 0; text-decoration: none; box-shadow: none; }
+.topbar-actions .topbar-text-link { border: 0; background: transparent; text-decoration: none; box-shadow: none; }
 .topbar-text-link > span { display: inline-block; transform-origin: center; transition: transform .18s ease; }
-.topbar-actions .topbar-text-link:hover { text-decoration: none; background: var(--primary-soft); }
+.topbar-actions .topbar-text-link:hover { text-decoration: none; background: transparent; }
 @media(hover:hover) { .topbar-text-link:not(:disabled):hover > span { transform: scale(1.05); } }
 .topbar-text-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media(prefers-reduced-motion:reduce) { .topbar-text-link > span { transition: none; } }
+
+/* Match the 4px gap above the controls by reducing the next section gap. */
+#viewVerse > .earth-launch-panel + .lang-control { margin-top: -14px; }
