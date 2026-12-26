@@ -2273,3 +2273,15 @@ html[data-theme="dark"] .send-whatsapp {
 .bible-version-menu [aria-selected="true"] { font-weight: 700; color: var(--primary); }
 .bible-selection #bibleVersionSelect[hidden] { display: none; }
 @media(prefers-reduced-motion:reduce) { .bible-version-trigger, .bible-version-trigger-copy { transition: none; } }
+
+/* Recognizable, locally served logos for the sharing assistant. */
+.angel-socials button { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 12px 8px; }
+.angel-socials .social-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #fff; }
+.angel-socials .social-logo img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.angel-socials .social-logo-kakao { background: #fee500; }
+.angel-socials .social-logo-facebook { background: #0866ff; }
+.angel-socials .social-logo-facebook img, .angel-socials .social-logo-instagram img, .angel-socials .social-logo-tiktok img, .angel-socials .social-logo-threads img { filter: brightness(0) invert(1); }
+.angel-socials .social-logo-instagram { background: radial-gradient(circle at 25% 100%, #ffdc80, #fcaf45 22%, #f77737 35%, #e1306c 55%, #c13584 70%, #833ab4 90%); }
+.angel-socials .social-logo-tiktok, .angel-socials .social-logo-threads { background: #111; }
+.angel-socials .social-label { font-size: 13px; font-weight: 600; line-height: 1.4; }
+.angel-socials button small { margin-top: 0; }

@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from src.app.auth import private_api_requires_token
 from src.db.bible_db import BOOK_BY_ID
 from src.app.bible_app import router as bible_router
 from src.app.manna_app import router as manna_router
@@ -60,6 +61,7 @@ def health_check() -> dict:
         "app": "kerygma",
         "web_dir_ready": (WEB_DIR / "index.html").is_file(),
         "supabase_configured": db_configured,
+        "private_api_auth_required": private_api_requires_token(),
         "llm_providers_configured": providers,
     }
 

@@ -1,11 +1,12 @@
 """FastAPI router for raw Supabase `manna` table CRUD."""
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+from src.app.auth import require_private_api_access
 
 from src.db import DBError, manna
 from src.model import ChatCreateRequest, ChatItem, DeleteResponse
 
-router = APIRouter(prefix="/api/manna", tags=["manna"])
+router = APIRouter(prefix="/api/manna", tags=["manna"], dependencies=[Depends(require_private_api_access)])
 
 
 @router.get("", response_model=list[ChatItem])

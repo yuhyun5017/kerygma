@@ -714,6 +714,12 @@
     $('noteSavedStatus').textContent = val ? '저장된 묵상 노트 있음' : '자동 저장됨';
   }
 
+  let backendAccessToken = '';
+  try { backendAccessToken = sessionStorage.getItem('ck_backend_access_token') || ''; } catch {}
+  function privateApiHeaders() {
+    return { 'Content-Type': 'application/json', ...(backendAccessToken ? { Authorization: `Bearer ${backendAccessToken}` } : {}) };
+  }
+
   // Optional FastAPI backend integration (auto-enabled when served over http/https)
   state.backend = { available: false, supabaseConfigured: false, llmProviders: [] };
 
@@ -727,6 +733,7 @@
         state.backend = {
           available: true,
           supabaseConfigured: !!data.supabase_configured,
+          authRequired: !!data.private_api_auth_required,
           llmProviders: Array.isArray(data.llm_providers_configured) ? data.llm_providers_configured : []
         };
       }
@@ -734,12 +741,12 @@
   }
 
   async function saveNoteToBackendIfEnabled(verseLabel, text) {
-    if (!state.backend.available || !state.backend.supabaseConfigured || !text.trim()) return false;
+    if (!state.backend.available || !state.backend.supabaseConfigured || !text.trim() || (state.backend.authRequired && !backendAccessToken)) return false;
     try {
       const langNames = state.selectedForeign.map(c => window.LANG_MAP[c] && window.LANG_MAP[c].name).filter(Boolean);
       const res = await fetch('/api/bible/studies', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: privateApiHeaders(),
         body: JSON.stringify({
           user_id: state.kakaoSender || 'default',
           verse: verseLabel,
@@ -1518,6 +1525,7 @@
       $('chkEnableLiveApi').checked = state.settings.enableLiveApi !== false;
       $('chkEnableAutoTranslate').checked = state.settings.enableAutoTranslate !== false;
       $('aiApiKeyInput').value = state.settings.aiApiKey || '';
+      $('backendAccessToken').value = backendAccessToken;
       applyThemeAndScale();
     }
   }
@@ -1826,6 +1834,11 @@
         ? (state.backend.llmProviders.includes('gemini') ? 'gemini' : (state.backend.llmProviders.includes('openai') ? 'openai' : 'qwen'))
         : null;
 
+      if (backendProvider && state.backend.authRequired && !backendAccessToken) {
+        toast('설정에서 서버 관리용 접근 코드를 입력해 주세요.');
+        openModal('modalSettings');
+        return;
+      }
       if (!backendProvider && !state.settings.aiApiKey) {
         toast('서버(.env)의 OpenAI/Gemini/Ollama 키 또는 설정(⚙️)의 Gemini API 키를 등록하면 절별 AI 심층 묵상을 생성할 수 있습니다.', 4800);
         openModal('modalSettings');
@@ -1842,7 +1855,7 @@
         if (backendProvider) {
           const resp = await fetch('/api/bible/study', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: privateApiHeaders(),
             body: JSON.stringify({
               verse: ref,
               verse_text: koText,
@@ -2044,6 +2057,11 @@
       state.settings.enableLiveApi = $('chkEnableLiveApi').checked;
       state.settings.enableAutoTranslate = $('chkEnableAutoTranslate').checked;
       state.settings.aiApiKey = $('aiApiKeyInput').value.trim();
+      backendAccessToken = $('backendAccessToken').value.trim();
+      try {
+        if (backendAccessToken) sessionStorage.setItem('ck_backend_access_token', backendAccessToken);
+        else sessionStorage.removeItem('ck_backend_access_token');
+      } catch {}
       saveSettings();
       closeModal('modalSettings');
       toast('설정을 저장했습니다.');

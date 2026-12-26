@@ -6,7 +6,8 @@ import json
 import re
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+from src.app.auth import require_private_api_access
 
 from src.api import llm_api
 from src.db import DBError, bible_db
@@ -73,7 +74,7 @@ def parse_kakao_verse(payload: BibleParseRequest) -> dict[str, Any]:
     return bible_db.parse_kakao_message(payload.message)
 
 
-@router.post("/study", response_model=BibleStudyResponse)
+@router.post("/study", response_model=BibleStudyResponse, dependencies=[Depends(require_private_api_access)])
 def generate_bible_study(payload: BibleStudyRequest) -> BibleStudyResponse:
     parsed = bible_db.parse_kakao_message(payload.verse)
     ref = parsed["primary"]
@@ -149,7 +150,7 @@ def generate_bible_study(payload: BibleStudyRequest) -> BibleStudyResponse:
     )
 
 
-@router.get("/studies", response_model=StudyListResponse)
+@router.get("/studies", response_model=StudyListResponse, dependencies=[Depends(require_private_api_access)])
 def get_studies(
     user_id: str | None = Query(None, description="특정 사용자 ID"),
     limit: int = Query(20, ge=1, le=200),
@@ -161,7 +162,7 @@ def get_studies(
     return StudyListResponse(count=len(items), items=[StudyItem(**item) for item in items])
 
 
-@router.post("/studies", response_model=StudyItem, status_code=201)
+@router.post("/studies", response_model=StudyItem, status_code=201, dependencies=[Depends(require_private_api_access)])
 def create_study(payload: StudyCreateRequest) -> StudyItem:
     try:
         item = bible_db.save_bible_study(
@@ -176,7 +177,7 @@ def create_study(payload: StudyCreateRequest) -> StudyItem:
     return StudyItem(**item)
 
 
-@router.delete("/studies/{study_id}", response_model=DeleteResponse)
+@router.delete("/studies/{study_id}", response_model=DeleteResponse, dependencies=[Depends(require_private_api_access)])
 def remove_study(study_id: str) -> DeleteResponse:
     try:
         deleted = bible_db.delete_bible_study(study_id)

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=bible-version-hover-list" />
+  <link rel="stylesheet" href="css/styles.css?v=chat-social-logos" />
 </head>
 <body>
   <div class="app-shell">
@@ -356,7 +356,7 @@
     <footer class="site-footer no-print">
       <div class="footer-inner">
         <p><strong>kerygma</strong> · 성경적·조직신학적·역사신학적·실천신학적 묵상을 담았습니다.</p>
-        <p class="small muted">성경 본문 데이터: 내장 핵심 본문 + 공개 성경 API(bolls.life · bible.helloao.org · wldeh/bible-api) 연동 · 개인 노트와 기록은 브라우저(localStorage)에만 안전하게 저장됩니다.</p>
+        <p class="small muted">성경 본문 데이터: 내장 핵심 본문 + 공개 성경 API(bolls.life · bible.helloao.org · wldeh/bible-api) 연동 · 개인 노트는 이 브라우저에 저장되며, 서버 연동을 설정한 경우 묵상을 Supabase에도 저장할 수 있습니다.</p>
       </div>
     </footer>
   </div>
@@ -546,7 +546,7 @@
       <div class="modal-header">
         <div>
           <h2 id="modalSettingsTitle">환경 설정 및 API 연동</h2>
-          <p class="muted small">모든 설정은 사용자 브라우저(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+          <p class="muted small">화면 설정은 이 브라우저에 저장됩니다. API 키와 서버 접근 코드는 해당 기능을 요청할 때 사용됩니다.</p>
         </div>
         <button class="btn-close" data-close="modalSettings" aria-label="닫기">×</button>
       </div>
@@ -582,6 +582,12 @@
           <p class="muted small">본인의 Google Gemini API 키를 넣으면 어떤 구절이든 저자·원수신자·시대배경·성서/조직/역사/실천신학 묵상을 실시간으로 생성합니다.</p>
         </div>
 
+        <div class="setting-group">
+          <label class="field-label" for="backendAccessToken">서버 관리용 접근 코드 (개인 기록·서버 AI)</label>
+          <input type="password" id="backendAccessToken" class="field-input" autocomplete="off" placeholder="서버 관리자가 설정한 접근 코드" />
+          <p class="muted small">이 탭에서만 보관합니다. Supabase 서비스 키를 입력하지 마세요. 접근 코드 없이도 성경 읽기와 기기 내 묵상 저장을 사용할 수 있습니다.</p>
+        </div>
+
         <div class="modal-actions-row">
           <button class="btn btn-primary" id="btnSaveSettings" type="button">설정 저장</button>
           <button class="btn btn-ghost" id="btnClearCache" type="button">성경 캐시 비우기</button>
@@ -596,12 +602,12 @@
     <label for="angelShareText">나눌 말씀</label>
     <textarea id="angelShareText" rows="5" placeholder="성경 본문을 복사하거나 나눌 내용을 입력하세요."></textarea>
     <div class="angel-socials" aria-label="SNS 공유 메뉴">
-      <button type="button" data-angel-social="kakao">💬 카카오톡<small>복사 후 앱 열기</small></button>
-      <button type="button" data-angel-social="facebook">Facebook<small>복사 후 열기</small></button>
-      <button type="button" data-angel-social="instagram">Instagram<small>복사 후 열기</small></button>
-      <button type="button" data-angel-social="tiktok">TikTok<small>복사 후 열기</small></button>
-      <button type="button" data-angel-social="threads">Threads<small>작성창에 넣기</small></button>
-      <button type="button" data-angel-social="native">↗ 다른 앱<small>기기 공유창</small></button>
+      <button type="button" data-angel-social="kakao" aria-label="카카오톡"><span class="social-logo social-logo-kakao"><img src="css/social-logos/kakaotalk.svg" alt="" width="28" height="28" /></span><span class="social-label">카카오톡</span><small>복사 후 앱 열기</small></button>
+      <button type="button" data-angel-social="facebook" aria-label="Facebook"><span class="social-logo social-logo-facebook"><img src="css/social-logos/facebook.svg" alt="" width="28" height="28" /></span><span class="social-label">Facebook</span><small>복사 후 열기</small></button>
+      <button type="button" data-angel-social="instagram" aria-label="Instagram"><span class="social-logo social-logo-instagram"><img src="css/social-logos/instagram.svg" alt="" width="28" height="28" /></span><span class="social-label">Instagram</span><small>복사 후 열기</small></button>
+      <button type="button" data-angel-social="tiktok" aria-label="TikTok"><span class="social-logo social-logo-tiktok"><img src="css/social-logos/tiktok.svg" alt="" width="28" height="28" /></span><span class="social-label">TikTok</span><small>복사 후 열기</small></button>
+      <button type="button" data-angel-social="threads" aria-label="Threads"><span class="social-logo social-logo-threads"><img src="css/social-logos/threads.svg" alt="" width="28" height="28" /></span><span class="social-label">Threads</span><small>작성창에 넣기</small></button>
+      <button type="button" data-angel-social="native" aria-label="다른 앱"><span class="social-logo social-logo-native"><img src="css/social-logos/share.svg" alt="" width="28" height="28" /></span><span class="social-label">다른 앱</span><small>기기 공유창</small></button>
     </div>
     <p class="angel-hint">게시·전송은 각 SNS에서 내용을 확인한 뒤 완료해 주세요. Instagram·TikTok에는 사진이나 영상도 필요합니다.</p>
     <form id="angelChatForm" class="angel-chat-form"><input id="angelChatInput" aria-label="천사 도우미에게 질문" placeholder="복사·공유 방법을 물어보세요" maxlength="300"/><button type="submit" class="btn btn-primary">질문</button></form>
@@ -629,6 +635,6 @@
   <script src="js/mission-map.js?v=world-globe-waves-v4"></script>
   <script src="js/book-references.js?v=localized-references"></script>
   <script src="js/bible-version-menu.js?v=hover-list"></script>
-  <script src="js/app.js?v=theme-in-settings"></script>
+  <script src="js/app.js?v=deployment-access-theme-in-settings"></script>
 </body>
 </html>
