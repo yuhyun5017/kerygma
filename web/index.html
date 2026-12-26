@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=visible-verse-navigation" />
+  <link rel="stylesheet" href="css/styles.css?v=bible-version-hover-list" />
 </head>
 <body>
   <div class="app-shell">
@@ -42,26 +42,17 @@
           <a class="btn btn-primary-soft topbar-text-link" href="https://lovenuri.org/modu/s_board/list.asp?board_seq=1&amp;lef=03&amp;sublef=undefined&amp;menu_curr=3|s_board|1|undefined" target="_blank" rel="noopener noreferrer"><span>사랑누리교회</span></a>
           <button class="btn btn-primary-soft topbar-text-link" id="btnBibleLex" type="button"><span>바이블렉스 열기</span></button>
 
-          <button class="btn btn-ghost" id="btnOpenPrint" type="button" title="선택 언어 및 묵상 인쇄·파일 저장">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button class="btn btn-primary-soft topbar-text-link" id="btnOpenPrint" type="button" title="선택 언어 및 묵상 인쇄·파일 저장"><span class="topbar-control-content"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 9V2h12v7"/>
               <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
               <rect x="6" y="14" width="12" height="8"/>
             </svg>
-            <span class="btn-label hide-sm">인쇄·저장</span>
-          </button>
+            <span class="btn-label hide-sm">인쇄·저장</span></span></button>
 
-          <button class="btn btn-icon" id="btnFontDecrease" type="button" title="글자 작게" aria-label="글자 작게">가-</button>
-          <button class="btn btn-icon" id="btnFontIncrease" type="button" title="글자 크게" aria-label="글자 크게">가+</button>
-          <button class="btn btn-icon" id="btnCycleTheme" type="button" title="테마 전환 (라이트/양피지/다크)" aria-label="테마 전환">
-            <span id="themeIcon">☀️</span>
-          </button>
-          <button class="btn btn-icon" id="btnOpenSettings" type="button" title="설정 및 자동 연동 안내" aria-label="설정">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button class="btn btn-primary-soft topbar-text-link topbar-icon-link" id="btnOpenSettings" type="button" title="설정 및 자동 연동 안내" aria-label="설정"><span class="topbar-control-content"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3"/>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
-          </button>
+            </svg></span></button>
         </div>
       </div>
     </header>
@@ -70,8 +61,13 @@
     <nav class="scope-nav no-print" aria-label="성경 범위 확장 탐색">
       <div class="scope-nav-inner">
         <div class="bible-selection">
-          <label for="bibleVersionSelect">성경선택</label>
-          <select id="bibleVersionSelect" class="field-input" aria-label="성경 역본 선택">
+          <div id="bibleVersionPicker" class="bible-version-picker">
+            <button id="bibleVersionTrigger" class="bible-version-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="bibleVersionMenu" aria-label="성경선택">
+              <span class="bible-version-trigger-copy"><span>성경선택</span><span id="bibleVersionCurrent" class="bible-version-current">개역개정</span></span>
+            </button>
+            <div id="bibleVersionMenu" class="bible-version-menu" role="listbox" aria-label="성경 역본 목록" hidden></div>
+          </div>
+          <select id="bibleVersionSelect" class="field-input" aria-label="성경 역본 선택" hidden tabindex="-1" aria-hidden="true">
             <option value="NKRV" selected>개역개정</option>
             <option value="RNKSV">새번역</option>
             <option value="KLB">현대인의 성경</option>
@@ -83,7 +79,7 @@
         </div>
         <div class="breadcrumb" id="breadcrumbNav" hidden style="display:none;"></div>
 
-        <div class="scope-tabs" role="tablist" aria-label="보기 단위 선택">
+        <div class="scope-tabs canon-scope-tabs" role="tablist" aria-label="보기 단위 선택">
           <button class="scope-tab" role="tab" data-view="verse" id="tabVerse" hidden style="display:none;" aria-selected="true">
             <span class="tab-icon">✦</span>
             <span>절 심층 묵상</span>
@@ -96,9 +92,19 @@
             <span class="tab-icon">◫</span>
             <span id="tabBookLabel">권 전체</span>
           </button>
-          <button class="scope-tab" role="tab" data-view="canon" id="tabCanon" aria-selected="false">
-            <span class="tab-icon">◈</span>
-            <span>66권 성경</span>
+          <button class="scope-tab canon-book-tab" role="tab" data-view="canon" id="tabCanon" aria-selected="false" aria-label="66권 성경" aria-controls="viewCanon" title="66권 성경">
+            <span class="canon-book-switch" aria-hidden="true">
+              <svg class="canon-book-closed" viewBox="0 0 72 48" fill="none">
+                <rect x="22" y="5" width="29" height="37" rx="3" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M27 6v31M23 37h28M27 40h21" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M38 13v14M33 18h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <svg class="canon-book-open" viewBox="0 0 72 48" fill="none">
+                <path d="M36 10C27 5 17 5 6 8v30c11-3 21-3 30 2 9-5 19-5 30-2V8c-11-3-21-3-30 2Z" fill="var(--surface)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M3 12v29c13-3 23-2 33 2 10-4 20-5 33-2V12M36 10v7m0 17v6M12 13c6-1 11-1 16 0M44 13c6-1 11-1 16 0" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="36" y="30" fill="currentColor" font-family="inherit" font-size="14" font-weight="700" text-anchor="middle">66권</text>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -622,6 +628,7 @@
   <script src="js/bible-api.js?v=english-clean-text"></script>
   <script src="js/mission-map.js?v=world-globe-waves-v4"></script>
   <script src="js/book-references.js?v=localized-references"></script>
-  <script src="js/app.js?v=visible-verse-navigation"></script>
+  <script src="js/bible-version-menu.js?v=hover-list"></script>
+  <script src="js/app.js?v=theme-in-settings"></script>
 </body>
 </html>

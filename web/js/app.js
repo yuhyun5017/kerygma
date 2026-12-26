@@ -127,8 +127,6 @@
   function applyThemeAndScale() {
     document.documentElement.setAttribute('data-theme', state.settings.theme || 'light');
     document.documentElement.style.setProperty('--scale', String(state.settings.fontScale || 1));
-    const icon = state.settings.theme === 'dark' ? '🌙' : state.settings.theme === 'sepia' ? '📜' : '☀️';
-    $('themeIcon').textContent = icon;
     document.querySelectorAll('.theme-option').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.setTheme === state.settings.theme);
     });
@@ -335,7 +333,7 @@
     return {
       title: `${book.ko}의 중심에서 읽는 ${refLabel}`,
       subtitle: `${book.theme} · 저자: ${book.author}`,
-      godWill: `${t.godWill}\n\n[본문 적용 안내] ${refLabel}을 읽을 때에도 "${book.recipients}"에게 말씀하신 이 근본 뜻 안에서, 오늘 ${state.kakaoSender ? state.kakaoSender + '을 통해 ' : ''}내게 주시는 음성을 경청해 보십시오.`,
+      godWill: `${t.godWill}\n\n[본문 적용 안내] ${refLabel}을 읽을 때에도 "${book.recipients}"에게 말씀하신 이 근본 뜻 안에서, 오늘 이 말씀을 통해 내게 주시는 음성을 경청해 보십시오.`,
       context: `[기록 시기] ${book.date}\n[원수신자] ${book.recipients}\n\n${t.context}`,
       biblical: `${t.biblical}\n\n(${isOT ? '구약 본문이므로 히브리어(WLC)와 칠십인역(LXX)을 대조해 신약 성취의 메아리를 살펴보세요.' : '신약 본문이므로 헬라어 원문과 히브리어 역본을 통해 구약 언약의 성취를 함께 살펴보세요.'})`,
       systematic: t.systematic,
@@ -1775,24 +1773,6 @@
     $('btnHomeBrand').onclick = () => switchView('verse');
     $('btnOpenPrint').onclick = () => openModal('modalPrint', 'print');
     $('btnOpenSettings').onclick = () => openModal('modalSettings');
-
-    // Font scale
-    $('btnFontDecrease').onclick = () => {
-      state.settings.fontScale = Math.max(0.85, Math.round((state.settings.fontScale - 0.08) * 100) / 100);
-      saveSettings(); applyThemeAndScale();
-    };
-    $('btnFontIncrease').onclick = () => {
-      state.settings.fontScale = Math.min(1.4, Math.round((state.settings.fontScale + 0.08) * 100) / 100);
-      saveSettings(); applyThemeAndScale();
-    };
-
-    // Theme cycle
-    $('btnCycleTheme').onclick = () => {
-      const order = ['light', 'sepia', 'dark'];
-      const next = order[(order.indexOf(state.settings.theme) + 1) % order.length];
-      state.settings.theme = next;
-      saveSettings(); applyThemeAndScale();
-    };
 
     document.querySelectorAll('.theme-option').forEach(btn => {
       btn.onclick = () => {
