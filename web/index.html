@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=topbar-text-only-v14" />
+  <link rel="stylesheet" href="css/styles.css?v=visible-verse-navigation" />
 </head>
 <body>
   <div class="app-shell">
@@ -123,8 +123,6 @@
           <div class="passage-hero-top">
             <div class="passage-badges" id="passageBadges"></div>
             <div class="passage-nav-arrows no-print">
-              <button class="btn btn-outline btn-xs" id="btnPrevVerse" type="button">← 이전 절</button>
-              <button class="btn btn-outline btn-xs" id="btnNextVerse" type="button">다음 절 →</button>
               <button class="btn btn-ghost btn-xs" id="btnToggleBookmark" type="button" title="북마크">☆ 저장</button>
             </div>
           </div>
@@ -184,7 +182,13 @@
         </section>
 
         <div class="passage-content">
-          <h1 class="meditation-passage-ref" id="meditationPassageRef" aria-live="polite"></h1>
+          <div class="passage-reference-row">
+            <h1 class="meditation-passage-ref" id="meditationPassageRef" aria-live="polite"></h1>
+            <nav class="passage-verse-controls no-print" aria-label="이전 다음 성경 구절">
+              <button class="btn btn-ghost btn-xs" id="btnPrevVerse" type="button" aria-label="이전 구절">← 이전 구절</button>
+              <button class="btn btn-ghost btn-xs" id="btnNextVerse" type="button" aria-label="다음 구절">다음 구절 →</button>
+            </nav>
+          </div>
           <!-- Parallel Scripture Cards Container -->
           <section class="scripture-stack" id="scriptureStack" aria-label="다국어 성경 본문"></section>
         </div>
@@ -618,6 +622,6 @@
   <script src="js/bible-api.js?v=english-clean-text"></script>
   <script src="js/mission-map.js?v=world-globe-waves-v4"></script>
   <script src="js/book-references.js?v=localized-references"></script>
-  <script src="js/app.js?v=home-last-passage"></script>
+  <script src="js/app.js?v=visible-verse-navigation"></script>
 </body>
 </html>

@@ -2220,3 +2220,21 @@ html[data-theme="dark"] .send-whatsapp {
 
 /* Match the 4px gap above the controls by reducing the next section gap. */
 #viewVerse > .earth-launch-panel + .lang-control { margin-top: -14px; }
+
+/* Black navigation labels turn sky blue while hovered or keyboard-focused. */
+.topbar-actions .topbar-text-link { color: #111111; transition: color .18s ease; }
+.topbar-actions .topbar-text-link:hover,
+.topbar-actions .topbar-text-link:focus-visible { color: #0284c7; }
+.topbar-text-link:focus-visible > span { transform: scale(1.05); }
+
+/* Keep the selected reference and its verse navigation together. */
+.passage-reference-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.passage-verse-controls { display: flex; align-items: center; gap: 4px; }
+.passage-verse-controls .btn { border: 0; background: transparent; color: var(--ink-secondary); font-size: 12px; padding: 5px 8px; }
+.passage-verse-controls .btn:not(:disabled):hover { color: #0284c7; background: transparent; }
+.passage-verse-controls .btn:disabled { opacity: .35; cursor: default; }
+@media(max-width:600px) {
+ .passage-reference-row { gap: 4px 8px; }
+ .passage-reference-row #meditationPassageRef { font-size: 18px; }
+ .passage-verse-controls .btn { font-size: 11px; padding: 5px 4px; }
+}

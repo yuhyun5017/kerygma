@@ -249,6 +249,65 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  const navigationChapters = new Map();
+  let verseNavigationBusy = false;
+
+  async function navigationVerseNumbers(bookId, chapter) {
+    const key = `${bookId}:${chapter}`;
+    if (navigationChapters.has(key)) return navigationChapters.get(key);
+    const result = await window.BibleAPI.fetchChapter(bookId, chapter, 'ko', {
+      enableLiveApi: state.settings.enableLiveApi
+    });
+    const numbers = Object.keys(result.verses || {}).map(Number).filter(Number.isInteger).sort((a, b) => a - b);
+    if (!numbers.length) throw new Error('본문을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    navigationChapters.set(key, numbers);
+    return numbers;
+  }
+
+  function updateVerseNavigationButtons() {
+    const atStart = state.bookId === 1 && state.chapter === 1 && state.verse === 1;
+    const numbers = navigationChapters.get(`${state.bookId}:${state.chapter}`);
+    const atEnd = state.bookId === 66 && state.chapter === getBook().chapters
+      && numbers && !numbers.some(number => number > state.verse);
+    $('btnPrevVerse').disabled = verseNavigationBusy || atStart;
+    $('btnNextVerse').disabled = verseNavigationBusy || !!atEnd;
+  }
+
+  async function moveVerse(direction) {
+    if (verseNavigationBusy) return;
+    const snapshot = refKey();
+    const originalBook = getBook();
+    let bookId = state.bookId, chapter = state.chapter;
+    verseNavigationBusy = true;
+    updateVerseNavigationButtons();
+    try {
+      const numbers = await navigationVerseNumbers(bookId, chapter);
+      if (refKey() !== snapshot || state.view !== 'verse') return;
+      const candidates = numbers.filter(number => direction > 0 ? number > state.verse : number < state.verse);
+      let verse = direction > 0 ? candidates[0] : candidates[candidates.length - 1];
+      if (verse === undefined) {
+        if (direction > 0) {
+          if (chapter < originalBook.chapters) chapter++;
+          else if (bookId < 66) { bookId++; chapter = 1; }
+          else { toast('성경의 마지막 구절입니다.'); return; }
+        } else {
+          if (chapter > 1) chapter--;
+          else if (bookId > 1) { bookId--; chapter = window.BOOK_MAP[bookId].chapters; }
+          else return;
+        }
+        const targetNumbers = await navigationVerseNumbers(bookId, chapter);
+        if (refKey() !== snapshot || state.view !== 'verse') return;
+        verse = direction > 0 ? targetNumbers[0] : targetNumbers[targetNumbers.length - 1];
+      }
+      navigateTo(bookId, chapter, verse, 'verse');
+    } catch (error) {
+      if (refKey() === snapshot && state.view === 'verse') toast(error.message);
+    } finally {
+      verseNavigationBusy = false;
+      updateVerseNavigationButtons();
+    }
+  }
+
   // Build theological meditation object (verse seed > AI saved > book-level framework)
   function resolveMeditation(book, chapter, verse) {
     const key = `${book.id}:${chapter}:${verse}`;
@@ -403,6 +462,7 @@
     const unit = book.code === 'PSA' ? '편' : '장';
     const refLabel = window.KakaoParser.formatRef(book, state.chapter, state.verse, state.endVerse);
 
+    updateVerseNavigationButtons();
     $('verseHeroTitle').textContent = refLabel;
     $('verseHeroSubtitle').textContent = `${book.en} ${state.chapter}:${state.verse}${state.endVerse ? '-' + state.endVerse : ''} · ${book.category} · ${book.theme}`;
     $('btnExpandChapter').textContent = `${book.ko} ${state.chapter}${unit} 전체 확장 →`;
@@ -1753,13 +1813,8 @@
     $('btnChapterToBook').onclick = () => switchView('book');
     $('btnBookToCanon').onclick = () => switchView('canon');
 
-    $('btnPrevVerse').onclick = () => {
-      if (state.verse > 1) navigateTo(state.bookId, state.chapter, state.verse - 1, 'verse');
-      else if (state.chapter > 1) navigateTo(state.bookId, state.chapter - 1, 1, 'chapter');
-    };
-    $('btnNextVerse').onclick = () => {
-      navigateTo(state.bookId, state.chapter, state.verse + 1, 'verse');
-    };
+    $('btnPrevVerse').onclick = () => moveVerse(-1);
+    $('btnNextVerse').onclick = () => moveVerse(1);
     $('btnToggleBookmark').onclick = toggleBookmark;
 
     // Chapter nav
