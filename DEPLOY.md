@@ -12,6 +12,12 @@ Supabase SQL Editor에서 `sql/001_manna_server_access.sql`을 실행합니다.
 
 ## Render
 
+현재 배포 대상은 기존 무료 서비스 `kerygma-1`입니다.
+주소: https://kerygma-1.onrender.com
+대시보드: https://dashboard.render.com/web/srv-dcn9l2ks728c73dlhqq0
+동일한 저장소의 `main` 변경은 Render 자동 배포를 시작합니다.
+로컬 관리용 접근 코드는 Git에서 제외된 `.env.render`의 `API_ADMIN_TOKEN`에 보관합니다.
+
 GitHub 저장소 `https://github.com/yuhyun5017/kerygma`의 `render.yaml`을 Blueprint로 배포합니다.
 Python Web Service이며 무료 인스턴스 설정입니다. 유료 리소스는 정의하지 않았습니다.
 
